@@ -33,6 +33,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.35;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     button, input, select, textarea {
@@ -271,6 +272,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
+      min-width: 0;
     }
 
     .member-header {
@@ -279,6 +281,7 @@
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 6px;
+      min-width: 0;
     }
 
     .member-left {
@@ -328,6 +331,7 @@
       border-radius: 8px;
       padding: 6px 4px;
       min-height: 64px;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -438,7 +442,7 @@
     }
 
     body.final-mode .wrap {
-      padding: 8px 10px;
+      padding: 8px;
       max-width: 1480px;
     }
 
@@ -452,7 +456,7 @@
     body.final-mode .bg-tab,
     body.final-mode .toggle-btn,
     body.final-mode .btn {
-      padding: 5px 10px;
+      padding: 5px 9px;
       font-size: 11px;
       border-radius: 7px;
     }
@@ -465,7 +469,7 @@
     }
 
     body.final-mode .roster-box {
-      padding: 8px;
+      padding: 7px;
       margin-bottom: 8px;
       border-radius: 12px;
     }
@@ -479,12 +483,6 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px;
-    }
-
-    @media (max-width: 820px) {
-      body.final-mode .member-rows {
-        grid-template-columns: minmax(0, 1fr);
-      }
     }
 
     body.final-mode .member-row {
@@ -540,6 +538,69 @@
 
     body.final-mode .empty-dash {
       font-size: 12px;
+    }
+
+    @media (max-width: 820px) {
+      body.final-mode .wrap {
+        padding: 6px;
+      }
+
+      body.final-mode .roster-box {
+        padding: 6px;
+        border-radius: 10px;
+      }
+
+      body.final-mode .member-rows {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4px;
+      }
+
+      body.final-mode .member-row {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 3px;
+        padding: 4px 5px;
+        border-radius: 7px;
+      }
+
+      body.final-mode .member-header {
+        margin-bottom: 0;
+        gap: 5px;
+      }
+
+      body.final-mode .member-num {
+        width: 16px;
+        height: 16px;
+        font-size: 9px;
+        border-radius: 4px;
+      }
+
+      body.final-mode .member-title {
+        font-size: 10px;
+      }
+
+      body.final-mode .slots-5 {
+        gap: 3px;
+      }
+
+      body.final-mode .champ-tile {
+        min-height: 50px;
+        padding: 3px 2px;
+        border-radius: 6px;
+        gap: 2px;
+      }
+
+      body.final-mode .champ-face-img,
+      body.final-mode .face-icon {
+        width: 34px;
+        height: 34px;
+      }
+
+      body.final-mode .champ-label {
+        font-size: 9px;
+        line-height: 1.05;
+      }
     }
 
     .toast {
