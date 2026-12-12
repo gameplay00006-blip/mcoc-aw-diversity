@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCOC Alliance War Diversity Planner — Face Icons</title>
+  <style>
+    :root {
+      --bg: #050811;
+      --panel: #0c1220;
+      --card: #0e1628;
+      --slot: #070c17;
+      --border: #1b2842;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --dim: #475569;
+      --amber: #f59e0b;
+      --amber-hover: #fbbf24;
+      --amber-text: #090d16;
+      --green: #34d399;
+      --red: #f87171;
+      --red-bg: rgba(127, 29, 29, 0.35);
+      --red-border: rgba(239, 68, 68, 0.65);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.35;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button { cursor: pointer; }
+    .hidden { display: none !important; }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .final-view-btn {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--amber);
+      border-radius: 9px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .final-view-btn.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: var(--amber-text);
+    }
+
+    .bg-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+    }
+
+    .bg-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .bg-tab.active {
+      background: var(--amber);
+      color: var(--amber-text);
+    }
+
+    .mode-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .toggle-btn.active {
+      background: var(--amber);
+      color: var(--amber-text);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid #2b3a55;
+      background: #141e33;
+      color: var(--text);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .btn:hover { background: #1c2944; }
+
+    .btn-primary {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: var(--amber-text);
+    }
+
+    .btn-primary:hover { background: var(--amber-hover); }
+
+    .btn-danger {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: #fca5a5;
+    }
+
+    .btn-sm {
+      padding: 4px 8px;
+      font-size: 11px;
+      border-radius: 7px;
+    }
+
+    .final-summary-banner {
+      background: var(--panel);
+      border: 1px solid var(--amber);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .final-tag {
+      background: var(--amber);
+      color: var(--amber-text);
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10px;
+    }
+
+    #rostersContainer {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .roster-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .roster-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .roster-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .roster-badge {
+      background: var(--amber);
+      color: var(--amber-text);
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .roster-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .diversity-readout {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .member-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .member-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .member-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .member-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .member-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: #1a253d;
+      color: var(--amber);
+      font-size: 12px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .member-title {
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .member-controls {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .slots-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .champ-tile {
+      background: var(--slot);
+      border: 1.5px solid #17233b;
+      border-radius: 8px;
+      padding: 5px 4px;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      user-select: none;
+      transition: border-color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .champ-tile.filled {
+      border-color: #2a486e;
+      background: #0c1729;
+    }
+
+    .champ-tile.dup {
+      border-color: var(--red-border);
+      background: var(--red-bg);
+    }
+
+    .cls-Cosmic { border-color: #38bdf8 !important; background: rgba(14, 116, 144, 0.32) !important; color: #bae6fd !important; }
+    .cls-Tech { border-color: #60a5fa !important; background: rgba(29, 78, 216, 0.32) !important; color: #bfdbfe !important; }
+    .cls-Mutant { border-color: #facc15 !important; background: rgba(161, 98, 7, 0.32) !important; color: #fef08a !important; }
+    .cls-Skill { border-color: #f87171 !important; background: rgba(185, 28, 28, 0.32) !important; color: #fecaca !important; }
+    .cls-Science { border-color: #4ade80 !important; background: rgba(21, 128, 61, 0.32) !important; color: #bbf7d0 !important; }
+    .cls-Mystic { border-color: #c084fc !important; background: rgba(126, 34, 206, 0.32) !important; color: #e9d5ff !important; }
+
+    .empty-dash {
+      color: var(--dim);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .face-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1.5px solid currentColor;
+      background: rgba(255, 255, 255, 0.06);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: inset 0 0 0 2px rgba(5, 8, 17, 0.55);
+    }
+
+    .face-icon::before {
+      content: "";
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      border: 1.5px solid currentColor;
+      position: relative;
+      top: -3px;
+    }
+
+    .face-icon::after {
+      content: "";
+      width: 18px;
+      height: 8px;
+      border-radius: 9px 9px 3px 3px;
+      border-top: 1.5px solid currentColor;
+      border-left: 1.5px solid currentColor;
+      border-right: 1.5px solid currentColor;
+      position: absolute;
+      bottom: 4px;
+    }
+
+    body.final-mode .face-icon {
+      width: 18px;
+      height: 18px;
+      border-width: 1px;
+      box-shadow: none;
+    }
+
+    body.final-mode .face-icon::before {
+      width: 6px;
+      height: 6px;
+      border-width: 1px;
+      top: -1px;
+    }
+
+    body.final-mode .face-icon::after {
+      width: 10px;
+      height: 4px;
+      border-width: 1px 1px 0 1px;
+      bottom: 2px;
+    }
+
+    .clear-x {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(15, 23, 42, 0.92);
+      color: #fca5a5;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1;
+      padding: 0;
+    }
+
+    body.final-mode .wrap {
+      padding: 6px 8px;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+    }
+
+    body.final-mode .top-bar,
+    body.final-mode .mode-row {
+      margin-bottom: 5px;
+      gap: 6px;
+    }
+
+    body.final-mode .final-view-btn,
+    body.final-mode .bg-tab,
+    body.final-mode .toggle-btn,
+    body.final-mode .btn {
+      padding: 4px 8px;
+      font-size: 10px;
+      border-radius: 6px;
+    }
+
+    body.final-mode .final-summary-banner {
+      padding: 4px 8px;
+      margin-bottom: 5px;
+      font-size: 10px;
+      border-radius: 8px;
+    }
+
+    body.final-mode .roster-box {
+      padding: 6px;
+      margin-bottom: 0;
+      border-radius: 10px;
+      min-height: 0;
+    }
+
+    body.final-mode .roster-head {
+      padding-bottom: 4px;
+      margin-bottom: 5px;
+    }
+
+    body.final-mode .roster-title,
+    body.final-mode .diversity-readout {
+      font-size: 11px;
+    }
+
+    body.final-mode .roster-badge {
+      font-size: 9px;
+      padding: 2px 6px;
+    }
+
+    body.final-mode .member-rows {
+      display: grid;
+      grid-template-rows: repeat(10, minmax(0, 1fr));
+      gap: 3px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    body.final-mode .member-row {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      align-items: center;
+      gap: 5px;
+      padding: 2px 4px;
+      border-radius: 6px;
+      min-height: 0;
+    }
+
+    body.final-mode .member-header {
+      margin-bottom: 0;
+      gap: 4px;
+    }
+
+    body.final-mode .member-left {
+      gap: 4px;
+    }
+
+    body.final-mode .member-num {
+      width: 16px;
+      height: 16px;
+      font-size: 9px;
+      border-radius: 4px;
+    }
+
+    body.final-mode .member-title {
+      font-size: 10px;
+    }
+
+    body.final-mode .slots-5 {
+      gap: 3px;
+      height: 100%;
+    }
+
+    body.final-mode .champ-tile {
+      min-height: 0;
+      height: 100%;
+      padding: 1px 2px;
+      border-radius: 5px;
+      border-width: 1px;
+    }
+
+    body.final-mode .empty-dash {
+      font-size: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      border: 1px solid #475569;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 80;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 15, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 60;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .modal-title { margin: 0 0 12px; font-size: 15px; font-weight: 800; }
+    .modal-help { margin: 0 0 10px; font-size: 12px; color: var(--muted); }
+    .field { margin-bottom: 12px; position: relative; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      background: #070c17;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-size: 13px;
+    }
+
+    .field textarea {
+      min-height: 155px;
+      resize: vertical;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .suggest-list {
+      margin-top: 6px;
+      max-height: 185px;
+      overflow-y: auto;
+      background: #070c17;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+
+    .suggest-item {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #131d32;
+      background: transparent;
+      padding: 8px 10px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .suggest-item:last-child { border-bottom: none; }
+    .suggest-item:hover, .suggest-item:active { background: #141e33; }
+
+    .suggest-cls {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <button id="finalViewBtn" class="final-view-btn" type="button">FINAL VIEW</button>
+      <div class="bg-tabs" role="tablist">
+        <button class="bg-tab active" data-bg="1" type="button">BG1</button>
+        <button class="bg-tab" data-bg="2" type="button">BG2</button>
+        <button class="bg-tab" data-bg="3" type="button">BG3</button>
+        <button class="bg-tab" data-bg="ALL" type="button">ALL BGs</button>
+      </div>
+    </div>
+
+    <div id="finalViewBanner" class="final-summary-banner hidden">
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <span class="final-tag">FINAL VIEW</span>
+        <span id="finalSummaryText">Ready for War placement</span>
+      </div>
+      <button id="exitFinalViewBtn" class="btn btn-sm" type="button">Back to Planner</button>
+    </div>
+
+    <div class="mode-row">
+      <div class="toggle-group">
+        <button id="portraitNameBtn" class="toggle-btn active" type="button">Portrait + Name</button>
+        <button id="portraitOnlyBtn" class="toggle-btn" type="button">Portrait Only</button>
+      </div>
+
+      <div class="action-row">
+        <button id="addMemberBtn" class="btn" type="button">+ Add Member</button>
+        <button id="notepadBtn" class="btn" type="button">Notepad</button>
+        <button id="copyTextBtn" class="btn" type="button">Copy Text</button>
+        <button id="editToggleBtn" class="btn btn-primary" type="button">Edit</button>
+      </div>
+    </div>
+
+    <div id="editBar" class="mode-row hidden">
+      <div class="action-row">
+        <button id="clearBgBtn" class="btn btn-danger btn-sm" type="button">Clear BG</button>
+      </div>
+    </div>
+
+    <div id="rostersContainer"></div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <div id="notepadModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 class="modal-title">Notepad Save &amp; Fetch</h3>
+      <p class="modal-help">Save the backup text below into your note app on any device, then paste it back here later to fetch your roster.</p>
+      <div class="field">
+        <label for="notepadTextarea">Roster Backup Text</label>
+        <textarea id="notepadTextarea" spellcheck="false" placeholder="Paste saved roster backup text here to fetch..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button id="selectAllBackupBtn" class="btn" type="button">Select All</button>
+        <button id="copyBackupBtn" class="btn" type="button">Copy Backup</button>
+        <button id="loadBackupBtn" class="btn btn-primary" type="button">Fetch / Load</button>
+        <button id="closeNotepadBtn" class="btn" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="memberModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 id="memberModalTitle" class="modal-title">Member Name</h3>
+      <form id="memberForm">
+        <div class="field">
+          <label for="memberNameInput">Name</label>
+          <input id="memberNameInput" type="text" required placeholder="e.g. Member 1" />
+        </div>
+        <div class="modal-actions">
+          <button id="cancelMemberBtn" class="btn" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="slotModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 id="slotModalTitle" class="modal-title">Defender Slot</h3>
+      <form id="slotForm">
+        <div class="field">
+          <label for="champNameInput">Champion (type to search available list)</label>
+          <input id="champNameInput" type="text" required autocomplete="off" placeholder="Type champion name, e.g. Abomination..." />
+          <div id="champSuggestions" class="suggest-list hidden"></div>
+        </div>
+        <div class="field">
+          <label for="champClassSelect">Class Filter / Class</label>
+          <select id="champClassSelect">
+            <option value="">None (All Classes)</option>
+            <option value="Cosmic">Cosmic</option>
+            <option value="Tech">Tech</option>
+            <option value="Mutant">Mutant</option>
+            <option value="Skill">Skill</option>
+            <option value="Science">Science</option>
+            <option value="Mystic">Mystic</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button id="removeSlotBtn" class="btn btn-danger hidden" type="button" style="margin-right:auto;">Remove / Clear Slot</button>
+          <button id="cancelSlotBtn" class="btn" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const CHAMPIONS = [
+      ["Abomination", "Science"],
+      ["Abomination (Immortal)", "Science"],
+      ["Aegon", "Skill"],
+      ["Air-Walker", "Cosmic"],
+      ["America Chavez", "Mystic"],
+      ["Angela", "Cosmic"],
+      ["Annihilus", "Cosmic"],
+      ["Ant-Man", "Science"],
+      ["Ant-Man (Future)", "Tech"],
+      ["Apocalypse", "Mutant"],
+      ["Arcade", "Tech"],
+      ["Archangel", "Mutant"],
+      ["Arnim Zola", "Tech"],
+      ["Attuma", "Skill"],
+      ["Baron Zemo", "Skill"],
+      ["Bastion", "Tech"],
+      ["Beta Ray Bill", "Cosmic"],
+      ["Bishop", "Mutant"],
+      ["Black Bolt", "Cosmic"],
+      ["Black Cat", "Skill"],
+      ["Black Panther", "Skill"],
+      ["Black Panther (Civil War)", "Skill"],
+      ["Black Widow", "Skill"],
+      ["Black Widow (Claire Voyant)", "Mystic"],
+      ["Black Widow (Deadly Origin)", "Skill"],
+      ["Blade", "Skill"],
+      ["Blastaar", "Cosmic"],
+      ["Mojo", "Mystic"],
+      ["Bullseye", "Skill"],
+      ["Cable", "Mutant"],
+      ["Captain America", "Science"],
+      ["Captain America (Infinity War)", "Science"],
+      ["Captain America (Sam Wilson)", "Tech"],
+      ["Captain America (WWII)", "Science"],
+      ["Captain Britain", "Mystic"],
+      ["Captain Marvel", "Cosmic"],
+      ["Captain Marvel (Classic)", "Cosmic"],
+      ["Carnage", "Cosmic"],
+      ["Chee'ilth", "Skill"],
+      ["Civil Warrior", "Tech"],
+      ["Colossus", "Mutant"],
+      ["Count Nefaria", "Science"],
+      ["Crossbones", "Skill"],
+      ["Cull Obsidian", "Cosmic"],
+      ["Cyclops (Blue Team)", "Mutant"],
+      ["Cyclops (New Xavier School)", "Mutant"],
+      ["Daredevil (Hell's Kitchen)", "Skill"],
+      ["Darkhawk", "Tech"],
+      ["Deadpool", "Mutant"],
+      ["Deadpool (X-Force)", "Mutant"],
+      ["Deadpoolpool", "Mutant"],
+      ["Deathless Guillotine", "Mystic"],
+      ["Deathless King Groot", "Cosmic"],
+      ["Deathless She-Hulk", "Science"],
+      ["Deathless Vision", "Tech"],
+      ["Doctor Doom", "Mystic"],
+      ["Doctor Octopus", "Tech"],
+      ["Doctor Strange", "Mystic"],
+      ["Doctor Voodoo", "Mystic"],
+      ["Domino", "Mutant"],
+      ["Dormammu", "Mystic"],
+      ["Drax", "Cosmic"],
+      ["Ebony Maw", "Mystic"],
+      ["Electro", "Science"],
+      ["Elektra", "Skill"],
+      ["Elsa Bloodstone", "Skill"],
+      ["Emma Frost", "Mutant"],
+      ["Enchantress", "Mystic"],
+      ["Falcon", "Skill"],
+      ["Fantman", "Tech"],
+      ["Gambit", "Mutant"],
+      ["Gargoyle", "Mystic"],
+      ["Ghost", "Tech"],
+      ["Ghost Rider", "Mystic"],
+      ["Gladiator", "Cosmic"],
+      ["Gorr", "Cosmic"],
+      ["Green Goblin", "Tech"],
+      ["Groot", "Cosmic"],
+      ["Guillotine", "Mystic"],
+      ["Guillotine 2099", "Tech"],
+      ["Gwenpool", "Skill"],
+      ["Havok", "Mutant"],
+      ["Hawkeye", "Skill"],
+      ["Heimdall", "Cosmic"],
+      ["Hela", "Cosmic"],
+      ["Hercules", "Cosmic"],
+      ["Hit-Monkey", "Skill"],
+      ["Howard the Duck", "Tech"],
+      ["Hulk", "Science"],
+      ["Hulk (Classic)", "Science"],
+      ["Hulk (Immortal)", "Science"],
+      ["Hulk (Ragnarok)", "Science"],
+      ["Hulkbuster", "Tech"],
+      ["Human Torch", "Science"],
+      ["Hyperion", "Cosmic"],
+      ["Iceman", "Mutant"],
+      ["Ikaris", "Cosmic"],
+      ["Invisible Woman", "Science"],
+      ["Iron Doom", "Mystic"],
+      ["Iron Heart", "Tech"],
+      ["Iron Man", "Tech"],
+      ["Iron Man (Infinity War)", "Tech"],
+      ["Iron Patriot", "Tech"],
+      ["Jabari Panther", "Skill"],
+      ["Juggernaut", "Mystic"],
+      ["Kang", "Tech"],
+      ["Karma", "Mystic"],
+      ["Kate Bishop", "Skill"],
+      ["Kazar", "Science"],
+      ["Killmonger", "Skill"],
+      ["King Groot", "Cosmic"],
+      ["Kingpin", "Skill"],
+      ["Korg", "Skill"],
+      ["Kraven", "Skill"],
+      ["Knull", "Cosmic"],
+      ["Kushala", "Mystic"],
+      ["Lady Deathstrike", "Tech"],
+      ["Loki", "Mystic"],
+      ["Longshot", "Mystic"],
+      ["Luke Cage", "Science"],
+      ["Magneto", "Mutant"],
+      ["Magneto (House of X)", "Mutant"],
+      ["Magik", "Mystic"],
+      ["Man-Thing", "Mystic"],
+      ["Mantis", "Science"],
+      ["Masacre", "Skill"],
+      ["Medusa", "Cosmic"],
+      ["Mephisto", "Mystic"],
+      ["Mister Fantastic", "Science"],
+      ["Mister Negative", "Science"],
+      ["Mister Sinister", "Mutant"],
+      ["Modok", "Science"],
+      ["Mole Man", "Skill"],
+      ["Moon Dragon", "Cosmic"],
+      ["Moon Knight", "Skill"],
+      ["Morningstar", "Mystic"],
+      ["Ms. Marvel", "Cosmic"],
+      ["Ms. Marvel (Kamala Khan)", "Cosmic"],
+      ["Mysterio", "Tech"],
+      ["Namor", "Mutant"],
+      ["Nebula", "Tech"],
+      ["Nick Fury", "Skill"],
+      ["Nightcrawler", "Mutant"],
+      ["Night Thrasher", "Skill"],
+      ["Nimrod", "Tech"],
+      ["Nova", "Cosmic"],
+      ["Odin", "Cosmic"],
+      ["Omega Red", "Mutant"],
+      ["Omega Sentinel", "Tech"],
+      ["Onslaught", "Mutant"],
+      ["Overseer", "Science"],
+      ["Peni Parker", "Tech"],
+      ["Photon", "Science"],
+      ["Phoenix", "Cosmic"],
+      ["Platinumpool", "Mutant"],
+      ["Proxima Midnight", "Cosmic"],
+      ["Psycho-Man", "Tech"],
+      ["Punisher", "Skill"],
+      ["Punisher 2099", "Tech"],
+      ["Quake", "Science"],
+      ["Quicksilver", "Science"],
+      ["Red Guardian", "Science"],
+      ["Red Hulk", "Science"],
+      ["Red Skull", "Tech"],
+      ["Rhino", "Skill"],
+      ["Rintrah", "Mystic"],
+      ["Rocket Raccoon", "Tech"],
+      ["Rogue", "Mutant"],
+      ["Ronin", "Skill"],
+      ["Sabretooth", "Mutant"],
+      ["Sandman", "Science"],
+      ["Sasquatch", "Mystic"],
+      ["Sauron", "Mutant"],
+      ["Scorpion", "Science"],
+      ["Sentry", "Science"],
+      ["Serpent", "Cosmic"],
+      ["Shang-Chi", "Skill"],
+      ["She-Hulk", "Science"],
+      ["Shocker", "Tech"],
+      ["Shuri", "Tech"],
+      ["Silver Centurion", "Tech"],
+      ["Silver Samurai", "Mutant"],
+      ["Silk", "Science"],
+      ["Sersi", "Cosmic"],
+      ["Spider-Ham", "Science"],
+      ["Spider-Man", "Science"],
+      ["Spider-Man (Classic)", "Science"],
+      ["Spider-Man (Miles Morales)", "Science"],
+      ["Spider-Man (Stark Enhanced)", "Tech"],
+      ["Spider-Man (Stealth Suit)", "Skill"],
+      ["Spider-Man (Supreme)", "Mystic"],
+      ["Spider-Punk", "Science"],
+      ["Spider-Woman", "Science"],
+      ["Spiral", "Mutant"],
+      ["Squirrel Girl", "Skill"],
+      ["Star-Lord", "Tech"],
+      ["Storm", "Mutant"],
+      ["Storm (Pyramid X)", "Mutant"],
+      ["Stryfe", "Mutant"],
+      ["Sunspot", "Mutant"],
+      ["Superior Iron Man", "Cosmic"],
+      ["Super-Skrull", "Cosmic"],
+      ["Taskmaster", "Skill"],
+      ["Terrax", "Cosmic"],
+      ["Thing", "Science"],
+      ["Thor", "Cosmic"],
+      ["Thor (Jane Foster)", "Mystic"],
+      ["Thor (Ragnarok)", "Cosmic"],
+      ["Tigra", "Mystic"],
+      ["Tinkerer", "Tech"],
+      ["Titania", "Science"],
+      ["Toad", "Mutant"],
+      ["Ultron", "Tech"],
+      ["Ultron (Classic)", "Tech"],
+      ["Unstoppable Colossus", "Mystic"],
+      ["Valkyrie", "Cosmic"],
+      ["Venom", "Cosmic"],
+      ["Venompool", "Cosmic"],
+      ["Venom the Duck", "Cosmic"],
+      ["Vision", "Tech"],
+      ["Vision (Age of Ultron)", "Tech"],
+      ["Void", "Science"],
+      ["Vulture", "Tech"],
+      ["Warlock", "Tech"],
+      ["Wasp", "Science"],
+      ["White Tiger", "Skill"],
+      ["Wiccan", "Mystic"],
+      ["Winter Soldier", "Skill"],
+      ["Wolverine", "Mutant"],
+      ["Wolverine (Weapon X)", "Mutant"],
+      ["Wong", "Mystic"],
+      ["X-23", "Mutant"],
+      ["Yondu", "Tech"]
+    ];
+
+    const CHAMP_CLASS_MAP = new Map(
+      CHAMPIONS.map(([name, cls]) => [name.trim().toLowerCase(), cls])
+    );
+
+    const STORAGE_KEY = "mcoc_aw_diversity_face_icons_v1";
+    const BACKUP_PREFIX = "MCOC_AW_DIVERSITY_ICONS_V1:";
+    const SLOTS_PER_MEMBER = 5;
+    const DEFAULT_MEMBERS_PER_BG = 10;
+
+    function makeMembers(count) {
+      return Array.from({ length: count }, (_, i) => ({
+        id: "m_" + (i + 1) + "_" + Math.random().toString(36).slice(2, 6),
+        name: "Member " + (i + 1),
+        slots: Array.from({ length: SLOTS_PER_MEMBER }, () => ({ champ: "", cls: "" }))
+      }));
+    }
+
+    function createDefaultState() {
+      return {
+        viewBg: "1",
+        portraitOnly: false,
+        editMode: false,
+        finalView: false,
+        bgs: {
+          "1": makeMembers(DEFAULT_MEMBERS_PER_BG),
+          "2": makeMembers(DEFAULT_MEMBERS_PER_BG),
+          "3": makeMembers(DEFAULT_MEMBERS_PER_BG)
+        }
+      };
+    }
+
+    let state = loadState();
+    let editingMember = null;
+    let activeSlot = null;
+
+    function normalizeBgMembers(rawMembers) {
+      if (!Array.isArray(rawMembers) || rawMembers.length === 0) {
+        return makeMembers(DEFAULT_MEMBERS_PER_BG);
+      }
+      return rawMembers.map((m, i) => {
+        const slots = Array.from({ length: SLOTS_PER_MEMBER }, (_, idx) => {
+          const s = m && Array.isArray(m.slots) ? m.slots[idx] : null;
+          const champ = s && typeof s.champ === "string" ? s.champ.trim() : "";
+          const cls = (s && typeof s.cls === "string" && s.cls) || CHAMP_CLASS_MAP.get(champ.toLowerCase()) || "";
+          return { champ, cls };
+        });
+        return {
+          id: (m && typeof m.id === "string" && m.id) || ("m_" + (i + 1) + "_" + Math.random().toString(36).slice(2, 6)),
+          name: (m && typeof m.name === "string" && m.name.trim()) || ("Member " + (i + 1)),
+          slots
+        };
+      });
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const p = JSON.parse(raw);
+        return {
+          viewBg: ["1", "2", "3", "ALL"].includes(p.viewBg) ? p.viewBg : "1",
+          portraitOnly: Boolean(p.portraitOnly),
+          editMode: Boolean(p.editMode),
+          finalView: Boolean(p.finalView),
+          bgs: {
+            "1": normalizeBgMembers(p.bgs && p.bgs["1"]),
+            "2": normalizeBgMembers(p.bgs && p.bgs["2"]),
+            "3": normalizeBgMembers(p.bgs && p.bgs["3"])
+          }
+        };
+      } catch (_) {
+        return createDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 1800);
+    }
+
+    function norm(s) {
+      return (s || "").trim().toLowerCase();
+    }
+
+    function esc(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getUsedChampionsInBg(bgId, excludeMemberId, excludeSlotIndex) {
+      const used = new Set();
+      const members = state.bgs[bgId] || [];
+      members.forEach((m) => {
+        (m.slots || []).forEach((sl, idx) => {
+          if (m.id === excludeMemberId && idx === excludeSlotIndex) return;
+          if (sl && sl.champ && sl.champ.trim()) {
+            used.add(norm(sl.champ));
+          }
+        });
+      });
+      return used;
+    }
+
+    function computeStats(members) {
+      const counts = new Map();
+      let placed = 0;
+      members.forEach((m) => {
+        (m.slots || []).forEach((sl) => {
+          if (sl && sl.champ && sl.champ.trim()) {
+            placed += 1;
+            const k = norm(sl.champ);
+            counts.set(k, (counts.get(k) || 0) + 1);
+          }
+        });
+      });
+      const unique = counts.size;
+      const total = members.length * SLOTS_PER_MEMBER;
+      let dups = 0;
+      counts.forEach((v) => { if (v > 1) dups += v - 1; });
+      return { counts, unique, total, placed, dups };
+    }
+
+    function renderRosterCard(bgId, members) {
+      const { counts, unique, total } = computeStats(members);
+
+      const box = document.createElement("div");
+      box.className = "roster-box";
+
+      const head = document.createElement("div");
+      head.className = "roster-head";
+      head.innerHTML =
+        '<div class="roster-title-wrap">' +
+          '<span class="roster-badge">BG ' + bgId + "</span>" +
+          '<h2 class="roster-title">DEFENSE DIVERSITY ROSTER</h2>' +
+        "</div>" +
+        '<div class="diversity-readout">Diversity: ' + unique + " / " + total + "</div>";
+      box.appendChild(head);
+
+      const list = document.createElement("div");
+      list.className = "member-rows";
+
+      members.forEach((member, mIdx) => {
+        const rowCard = document.createElement("div");
+        rowCard.className = "member-row";
+
+        const mHead = document.createElement("div");
+        mHead.className = "member-header";
+
+        const left = document.createElement("div");
+        left.className = "member-left";
+        left.innerHTML =
+          '<span class="member-num">' + (mIdx + 1) + "</span>" +
+          '<span class="member-title">' + esc(member.name) + "</span>";
+        mHead.appendChild(left);
+
+        if (state.editMode && !state.finalView) {
+          const ctrls = document.createElement("div");
+          ctrls.className = "member-controls";
+
+          const renBtn = document.createElement("button");
+          renBtn.className = "btn btn-sm";
+          renBtn.type = "button";
+          renBtn.textContent = "Rename";
+          renBtn.addEventListener("click", () => openMemberModal(bgId, member.id));
+
+          const delBtn = document.createElement("button");
+          delBtn.className = "btn btn-sm btn-danger";
+          delBtn.type = "button";
+          delBtn.textContent = "Del";
+          delBtn.addEventListener("click", () => {
+            state.bgs[bgId] = state.bgs[bgId].filter((x) => x.id !== member.id);
+            saveState();
+            render();
+          });
+
+          ctrls.appendChild(renBtn);
+          ctrls.appendChild(delBtn);
+          mHead.appendChild(ctrls);
+        }
+
+        rowCard.appendChild(mHead);
+
+        const grid5 = document.createElement("div");
+        grid5.className = "slots-5";
+
+        const slots = Array.from({ length: SLOTS_PER_MEMBER }, (_, i) => (member.slots && member.slots[i]) || { champ: "", cls: "" });
+
+        slots.forEach((slot, sIdx) => {
+          const hasChamp = Boolean(slot.champ && slot.champ.trim());
+          const isDup = hasChamp && (counts.get(norm(slot.champ)) || 0) > 1;
+          const resolvedCls = slot.cls || CHAMP_CLASS_MAP.get(norm(slot.champ)) || "";
+          const clsStyle = resolvedCls ? " cls-" + resolvedCls : "";
+
+          const tile = document.createElement("div");
+          tile.className =
+            "champ-tile" +
+            (hasChamp ? " filled" : "") +
+            (hasChamp && resolvedCls ? clsStyle : "") +
+            (isDup ? " dup" : "");
+
+          if (!state.finalView) {
+            tile.addEventListener("click", () => openSlotModal(bgId, member.id, sIdx, { champ: slot.champ, cls: resolvedCls }));
+          }
+
+          if (!hasChamp) {
+            tile.innerHTML = '<span class="empty-dash">-</span>';
+          } else {
+            tile.innerHTML = '<span class="face-icon" title="' + esc(slot.champ) + '"></span>';
+
+            if (state.editMode && !state.finalView) {
+              const xBtn = document.createElement("button");
+              xBtn.className = "clear-x";
+              xBtn.type = "button";
+              xBtn.textContent = "×";
+              xBtn.addEventListener("click", (ev) => {
+                ev.stopPropagation();
+                const target = state.bgs[bgId].find((x) => x.id === member.id);
+                if (target) {
+                  target.slots[sIdx] = { champ: "", cls: "" };
+                  saveState();
+                  render();
+                }
+              });
+              tile.appendChild(xBtn);
+            }
+          }
+
+          grid5.appendChild(tile);
+        });
+
+        rowCard.appendChild(grid5);
+        list.appendChild(rowCard);
+      });
+
+      box.appendChild(list);
+      return box;
+    }
+
+    function render() {
+      document.body.classList.toggle("final-mode", state.finalView);
+      document.getElementById("finalViewBtn").classList.toggle("active", state.finalView);
+      document.getElementById("finalViewBanner").classList.toggle("hidden", !state.finalView);
+
+      document.querySelectorAll(".bg-tab").forEach((b) => {
+        b.classList.toggle("active", b.dataset.bg === state.viewBg);
+      });
+
+      document.getElementById("portraitNameBtn").classList.toggle("active", !state.portraitOnly);
+      document.getElementById("portraitOnlyBtn").classList.toggle("active", state.portraitOnly);
+
+      const editBtn = document.getElementById("editToggleBtn");
+      editBtn.classList.toggle("hidden", state.finalView);
+      editBtn.textContent = state.editMode ? "Done / Edit" : "Edit";
+      editBtn.classList.toggle("btn-primary", !state.editMode);
+      editBtn.classList.toggle("btn", state.editMode);
+
+      const addBtn = document.getElementById("addMemberBtn");
+      addBtn.classList.toggle("hidden", state.finalView || state.viewBg === "ALL");
+
+      const showEditBar = !state.finalView && state.editMode && state.viewBg !== "ALL";
+      document.getElementById("editBar").classList.toggle("hidden", !showEditBar);
+
+      const bgsToShow = state.viewBg === "ALL" ? ["1", "2", "3"] : [state.viewBg];
+
+      if (state.finalView) {
+        let sumUnique = 0;
+        let sumTotal = 0;
+        let sumPlaced = 0;
+        let sumDups = 0;
+        bgsToShow.forEach((id) => {
+          const st = computeStats(state.bgs[id] || []);
+          sumUnique += st.unique;
+          sumTotal += st.total;
+          sumPlaced += st.placed;
+          sumDups += st.dups;
+        });
+        document.getElementById("finalSummaryText").textContent =
+          "Diversity: " + sumUnique + " / " + sumTotal + " · Placed: " + sumPlaced + " · Duplicates: " + sumDups;
+      }
+
+      const container = document.getElementById("rostersContainer");
+      container.innerHTML = "";
+      bgsToShow.forEach((id) => {
+        container.appendChild(renderRosterCard(id, state.bgs[id] || []));
+      });
+    }
+
+    function buildNotepadBackup() {
+      const payload = {
+        bgs: {
+          "1": normalizeBgMembers(state.bgs["1"]),
+          "2": normalizeBgMembers(state.bgs["2"]),
+          "3": normalizeBgMembers(state.bgs["3"])
+        }
+      };
+      return BACKUP_PREFIX + JSON.stringify(payload);
+    }
+
+    function parseNotepadBackup(rawText) {
+      const trimmed = (rawText || "").trim();
+      if (!trimmed) {
+        throw new Error("Paste your saved backup text first.");
+      }
+      const jsonPart = trimmed.startsWith(BACKUP_PREFIX)
+        ? trimmed.slice(BACKUP_PREFIX.length).trim()
+        : trimmed;
+      const parsed = JSON.parse(jsonPart);
+      if (!parsed || typeof parsed !== "object" || !parsed.bgs || typeof parsed.bgs !== "object") {
+        throw new Error("Unrecognized backup format.");
+      }
+      return {
+        "1": normalizeBgMembers(parsed.bgs["1"]),
+        "2": normalizeBgMembers(parsed.bgs["2"]),
+        "3": normalizeBgMembers(parsed.bgs["3"])
+      };
+    }
+
+    async function copyString(txt, label) {
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast(label || "Copied");
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(label || "Copied");
+      }
+    }
+
+    const notepadModal = document.getElementById("notepadModal");
+    const notepadTextarea = document.getElementById("notepadTextarea");
+
+    function openNotepadModal() {
+      notepadTextarea.value = buildNotepadBackup();
+      notepadModal.classList.remove("hidden");
+      setTimeout(() => notepadTextarea.focus(), 20);
+    }
+
+    function closeNotepadModal() {
+      notepadModal.classList.add("hidden");
+    }
+
+    document.getElementById("notepadBtn").addEventListener("click", openNotepadModal);
+    document.getElementById("closeNotepadBtn").addEventListener("click", closeNotepadModal);
+
+    document.getElementById("selectAllBackupBtn").addEventListener("click", () => {
+      notepadTextarea.focus();
+      notepadTextarea.select();
+      notepadTextarea.setSelectionRange(0, notepadTextarea.value.length);
+      showToast("Selected all backup text");
+    });
+
+    document.getElementById("copyBackupBtn").addEventListener("click", async () => {
+      const backupText = buildNotepadBackup();
+      notepadTextarea.value = backupText;
+      await copyString(backupText, "Copied notepad backup");
+    });
+
+    document.getElementById("loadBackupBtn").addEventListener("click", () => {
+      try {
+        const restoredBgs = parseNotepadBackup(notepadTextarea.value);
+        state.bgs = restoredBgs;
+        saveState();
+        render();
+        closeNotepadModal();
+        showToast("Fetched roster from notepad");
+      } catch (err) {
+        showToast(err && err.message ? err.message : "Invalid backup text");
+      }
+    });
+
+    function buildCopyText() {
+      const bgsToCopy = state.viewBg === "ALL" ? ["1", "2", "3"] : [state.viewBg];
+      const lines = [];
+      bgsToCopy.forEach((id) => {
+        const members = state.bgs[id] || [];
+        const { unique, total } = computeStats(members);
+        lines.push("BG " + id + " DIVERSITY (" + unique + "/" + total + ")");
+        members.forEach((m, idx) => {
+          const champs = (m.slots || [])
+            .slice(0, SLOTS_PER_MEMBER)
+            .map((s) => {
+              if (!s || !s.champ || !s.champ.trim()) return "-";
+              const c = s.cls || CHAMP_CLASS_MAP.get(norm(s.champ)) || "";
+              return s.champ.trim() + (c ? " (" + c + ")" : "");
+            });
+          lines.push((idx + 1) + ". " + m.name + ": " + champs.join(" | "));
+        });
+        lines.push("");
+      });
+      return lines.join("\n").trim();
+    }
+
+    document.getElementById("copyTextBtn").addEventListener("click", async () => {
+      await copyString(buildCopyText(), "Copied roster text");
+    });
+
+    document.getElementById("finalViewBtn").addEventListener("click", () => {
+      state.finalView = !state.finalView;
+      if (state.finalView) state.editMode = false;
+      saveState();
+      render();
+    });
+
+    document.getElementById("exitFinalViewBtn").addEventListener("click", () => {
+      state.finalView = false;
+      saveState();
+      render();
+    });
+
+    document.querySelectorAll(".bg-tab").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.viewBg = b.dataset.bg;
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById("portraitNameBtn").addEventListener("click", () => {
+      state.portraitOnly = false;
+      saveState();
+      render();
+    });
+
+    document.getElementById("portraitOnlyBtn").addEventListener("click", () => {
+      state.portraitOnly = true;
+      saveState();
+      render();
+    });
+
+    document.getElementById("editToggleBtn").addEventListener("click", () => {
+      state.editMode = !state.editMode;
+      saveState();
+      render();
+    });
+
+    function openMemberModal(bgId, memberId) {
+      editingMember = { bgId, memberId };
+      const list = state.bgs[bgId] || [];
+      const found = memberId ? list.find((x) => x.id === memberId) : null;
+      document.getElementById("memberModalTitle").textContent = found ? "Rename Member" : "Add Member";
+      document.getElementById("memberNameInput").value = found ? found.name : "";
+      document.getElementById("memberModal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("memberNameInput").focus(), 20);
+    }
+
+    function closeMemberModal() {
+      editingMember = null;
+      document.getElementById("memberModal").classList.add("hidden");
+    }
+
+    document.getElementById("addMemberBtn").addEventListener("click", () => {
+      if (state.viewBg === "ALL") return;
+      openMemberModal(state.viewBg, null);
+    });
+
+    document.getElementById("cancelMemberBtn").addEventListener("click", closeMemberModal);
+
+    document.getElementById("memberForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!editingMember) return;
+      const name = document.getElementById("memberNameInput").value.trim();
+      if (!name) return;
+      const { bgId, memberId } = editingMember;
+      if (memberId) {
+        const target = (state.bgs[bgId] || []).find((x) => x.id === memberId);
+        if (target) target.name = name;
+      } else {
+        state.bgs[bgId].push({
+          id: "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          name,
+          slots: Array.from({ length: SLOTS_PER_MEMBER }, () => ({ champ: "", cls: "" }))
+        });
+      }
+      saveState();
+      closeMemberModal();
+      render();
+    });
+
+    const champInput = document.getElementById("champNameInput");
+    const classSelect = document.getElementById("champClassSelect");
+    const suggestBox = document.getElementById("champSuggestions");
+
+    function updateSuggestions() {
+      const q = norm(champInput.value);
+      const selectedClass = classSelect.value;
+      const usedSet = activeSlot
+        ? getUsedChampionsInBg(activeSlot.bgId, activeSlot.memberId, activeSlot.slotIndex)
+        : new Set();
+
+      const filtered = CHAMPIONS.filter(([name, cls]) => {
+        if (usedSet.has(norm(name))) return false;
+        const matchesClass = !selectedClass || cls === selectedClass;
+        const matchesQuery = !q || norm(name).includes(q);
+        return matchesClass && matchesQuery;
+      });
+
+      const matched = filtered.slice(0, 15);
+
+      if (matched.length === 0) {
+        suggestBox.classList.add("hidden");
+        suggestBox.innerHTML = "";
+        return;
+      }
+
+      suggestBox.innerHTML = "";
+      matched.forEach(([name, cls]) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "suggest-item";
+        btn.innerHTML =
+          "<span>" + esc(name) + "</span>" +
+          '<span class="suggest-cls cls-' + esc(cls) + '">' + esc(cls) + "</span>";
+        btn.addEventListener("click", () => {
+          champInput.value = name;
+          classSelect.value = cls;
+          suggestBox.classList.add("hidden");
+        });
+        suggestBox.appendChild(btn);
+      });
+      suggestBox.classList.remove("hidden");
+    }
+
+    champInput.addEventListener("input", () => {
+      const exactCls = CHAMP_CLASS_MAP.get(norm(champInput.value));
+      if (exactCls) classSelect.value = exactCls;
+      updateSuggestions();
+    });
+
+    champInput.addEventListener("focus", updateSuggestions);
+
+    classSelect.addEventListener("change", () => {
+      const currentCls = CHAMP_CLASS_MAP.get(norm(champInput.value));
+      if (classSelect.value && currentCls && currentCls !== classSelect.value) {
+        champInput.value = "";
+      }
+      updateSuggestions();
+    });
+
+    const removeSlotBtn = document.getElementById("removeSlotBtn");
+
+    function openSlotModal(bgId, memberId, slotIndex, slotData) {
+      activeSlot = { bgId, memberId, slotIndex };
+      const existingChamp = (slotData && slotData.champ) ? slotData.champ.trim() : "";
+      document.getElementById("slotModalTitle").textContent = "Slot " + (slotIndex + 1) + " Defender";
+      champInput.value = existingChamp;
+      classSelect.value = CHAMP_CLASS_MAP.get(norm(existingChamp)) || (slotData && slotData.cls) || "";
+      if (removeSlotBtn) removeSlotBtn.classList.toggle("hidden", !existingChamp);
+      document.getElementById("slotModal").classList.remove("hidden");
+      updateSuggestions();
+      setTimeout(() => champInput.focus(), 20);
+    }
+
+    function closeSlotModal() {
+      activeSlot = null;
+      suggestBox.classList.add("hidden");
+      document.getElementById("slotModal").classList.add("hidden");
+    }
+
+    if (removeSlotBtn) {
+      removeSlotBtn.addEventListener("click", () => {
+        if (!activeSlot) return;
+        const { bgId, memberId, slotIndex } = activeSlot;
+        const target = (state.bgs[bgId] || []).find((x) => x.id === memberId);
+        if (target) {
+          if (!Array.isArray(target.slots)) {
+            target.slots = Array.from({ length: SLOTS_PER_MEMBER }, () => ({ champ: "", cls: "" }));
+          }
+          target.slots[slotIndex] = { champ: "", cls: "" };
+          saveState();
+          render();
+          showToast("Cleared slot " + (slotIndex + 1));
+        }
+        closeSlotModal();
+      });
+    }
+
+    document.getElementById("cancelSlotBtn").addEventListener("click", closeSlotModal);
+
+    document.getElementById("slotForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!activeSlot) return;
+      const champ = champInput.value.trim();
+      if (!champ) return;
+      const usedSet = getUsedChampionsInBg(activeSlot.bgId, activeSlot.memberId, activeSlot.slotIndex);
+      if (usedSet.has(norm(champ))) {
+        showToast("Already placed in this Battle Group");
+        return;
+      }
+      const cls = classSelect.value || CHAMP_CLASS_MAP.get(norm(champ)) || "";
+      const { bgId, memberId, slotIndex } = activeSlot;
+      const target = (state.bgs[bgId] || []).find((x) => x.id === memberId);
+      if (target) {
+        if (!Array.isArray(target.slots)) {
+          target.slots = Array.from({ length: SLOTS_PER_MEMBER }, () => ({ champ: "", cls: "" }));
+        }
+        target.slots[slotIndex] = { champ, cls };
+        saveState();
+        render();
+      }
+      closeSlotModal();
+    });
+
+    document.getElementById("clearBgBtn").addEventListener("click", () => {
+      if (state.viewBg === "ALL") return;
+      const bgId = state.viewBg;
+      state.bgs[bgId] = (state.bgs[bgId] || []).map((m) => ({
+        ...m,
+        slots: Array.from({ length: SLOTS_PER_MEMBER }, () => ({ champ: "", cls: "" }))
+      }));
+      saveState();
+      render();
+      showToast("Cleared BG " + bgId + " defenders");
+    });
+
+    render();
+  </script>
+</body>
+</html>
