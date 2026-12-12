@@ -597,7 +597,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 580px;
+      max-width: 1040px;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -628,52 +628,74 @@
 
     .icon-picker-grid {
       margin-top: 8px;
-      max-height: 320px;
+      max-height: 360px;
       overflow-y: auto;
       background: #070c17;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px;
+      padding: 6px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
-      gap: 7px;
+      grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+      gap: 4px;
+    }
+
+    @media (min-width: 760px) {
+      .icon-picker-grid {
+        grid-template-columns: repeat(16, minmax(0, 1fr));
+      }
     }
 
     .icon-pick-btn {
       background: #0e1628;
-      border: 1.5px solid #1e2d4a;
-      border-radius: 9px;
-      padding: 6px 4px;
-      min-height: 76px;
+      border: 1px solid #1e2d4a;
+      border-radius: 7px;
+      padding: 3px 2px;
+      min-height: 48px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 2px;
       text-align: center;
       transition: transform 0.1s ease, border-color 0.12s ease, background-color 0.12s ease;
     }
 
     .icon-pick-btn:hover,
     .icon-pick-btn:focus-visible {
-      transform: translateY(-1px);
+      transform: scale(1.06);
       border-color: var(--amber);
       background: #172440;
       outline: none;
+      z-index: 2;
     }
 
     .icon-pick-btn .champ-face-img,
     .icon-pick-btn .face-icon {
-      width: 36px;
-      height: 36px;
+      width: 24px;
+      height: 24px;
+      border-width: 1px;
+    }
+
+    .icon-pick-btn .face-icon::before {
+      width: 8px;
+      height: 8px;
+      border-width: 1px;
+      top: -2px;
+    }
+
+    .icon-pick-btn .face-icon::after {
+      width: 13px;
+      height: 6px;
+      border-width: 1px 1px 0 1px;
+      bottom: 3px;
     }
 
     .icon-pick-name {
       display: block;
       width: 100%;
-      font-size: 10px;
+      font-size: 8px;
       font-weight: 700;
-      line-height: 1.15;
+      line-height: 1.05;
       color: var(--text);
       white-space: nowrap;
       overflow: hidden;
@@ -798,9 +820,355 @@
   </div>
 
   <script>
+    const ICON_FILE_MAP = {
+      "abomination": "abomination.png",
+      "abomination (immortal)": "immortalabomination.png",
+      "absorbing man": "Absorbing_Man.png",
+      "adam warlock": "adamwarlock.png",
+      "aegon": "aegon.png",
+      "agatha harkness": "agathaharkness.webp",
+      "agent venom": "agentvenom.png",
+      "air-walker": "airwalker.png",
+      "america chavez": "americachavez.png",
+      "angela": "angela.png",
+      "annihilus": "annihilus.png",
+      "ant-man": "antman.png",
+      "ant-man (future)": "ant_man_future.webp",
+      "anti-venom": "antivenom.png",
+      "apocalypse": "apocalypse.png",
+      "arcade": "arcade.png",
+      "archangel": "archangel.png",
+      "arnim zola": "arimzola.webp",
+      "attuma": "Attuma.png",
+      "baron zemo": "Baron_Zemo.png",
+      "bastion": "bastion.webp",
+      "beast": "beast.webp",
+      "beta ray bill": "Beta_Ray_Bill.webp",
+      "bishop": "bishop.png",
+      "black bolt": "blackbolt.png",
+      "black cat": "Black_Cat.png",
+      "black panther": "black_panther.png",
+      "black panther (civil war)": "blackpanthercivilwar.png",
+      "black tarantula": "blacktarantula.webp",
+      "black widow": "blackwidow.png",
+      "black widow (claire voyant)": "blackwidowvlairevoyant.png",
+      "black widow (deadly origin)": "blackwidowwhite.png",
+      "blade": "blade.png",
+      "blade (stellar-forged)": "Blade_(Stellar-Forged)_portrait.webp",
+      "blue marvel": "blue_marvel_portrait.webp",
+      "bullseye": "bullseye.webp",
+      "cable": "cable.webp",
+      "captain america": "captainamerica.png",
+      "captain america (infinity war)": "caiw.png",
+      "captain america (sam wilson)": "captainamericasw.png",
+      "captain america (wwii)": "captainamericawwii.png",
+      "captain britain": "captainbritain.png",
+      "captain marvel": "captainmarvel.png",
+      "captain marvel (classic)": "captainmarvelmovie.png",
+      "carina": "carina_white.webp",
+      "carnage": "carnage.png",
+      "cassandra nova": "cassandranova.png",
+      "cassie lang": "cassie_lang.webp",
+      "champion": "champion.png",
+      "chee'ilth": "chee'ilth.webp",
+      "civil warrior": "civilwarrior.png",
+      "colossus": "colossus.png",
+      "colossus (aoa)": "colossus_aoa.webp",
+      "corvus glaive": "corvusglaive.png",
+      "cosmic ghost rider": "cosmicghostrider.png",
+      "count nefaria": "count_nefaria.png",
+      "crossbones": "crossbones.png",
+      "cull obsidian": "cullobsidian.png",
+      "cyclops (blue team)": "cyclops_blue.webp",
+      "cyclops (new xavier school)": "cyclopsblueteam.png",
+      "dani moonstar": "danimoonstar.png",
+      "daredevil": "daredevil.png",
+      "daredevil (hell's kitchen)": "daredevilhk.png",
+      "darkhawk": "darkhawk.png",
+      "dazzler": "dazzler.png",
+      "deadpool": "deadpool_new.webp",
+      "deadpool (x-force)": "deadpoolxforce.png",
+      "deathless she-hulk": "deathless_she_hulk.webp",
+      "deathless thanos": "deathless-thanos_latest.webp",
+      "diablo": "diablo.png",
+      "doctor bong": "Doctor_Bong_portrait.webp",
+      "doctor doom": "doctordoom.png",
+      "doctor doom (doomsday)": "doctordoom_doomsday.webp",
+      "doctor doom (stellar)": "doctordoom_stellar.webp",
+      "doctor octopus": "doctoroctopus.png",
+      "doctor strange": "Doctor_Strange_portrait.webp",
+      "doctor voodoo": "doctorvoodoo.png",
+      "domino": "domino.png",
+      "dormammu": "dormammu.png",
+      "dracula": "dracula.webp",
+      "dragon man": "dragonman.png",
+      "drax": "drax.png",
+      "dust": "dust.webp",
+      "ebony maw": "ebonymaw.png",
+      "electro": "electro.png",
+      "elektra": "elektra.png",
+      "elsa bloodstone": "elsabloodstone.png",
+      "emma frost": "emmafrost.png",
+      "enchantress": "enchantress.webp",
+      "falcon": "falcon.png",
+      "falcon (joaquin torres)": "falcon_joaquintorres.webp",
+      "franken-castle": "frankencastle.webp",
+      "galan": "galan.png",
+      "gambit": "gambit.png",
+      "gamora": "gamora.png",
+      "gentle": "gentle_og.png",
+      "ghost": "ghost.png",
+      "ghost rider": "ghostrider.webp",
+      "ghost rider (robbie reyes)": "ghostrider_reyes.webp",
+      "gladiator": "gladiator.webp",
+      "goldpool": "goldpool.png",
+      "gorr": "gorr.png",
+      "green goblin": "greengoblin.png",
+      "groot": "groot.png",
+      "guardian": "guardian.png",
+      "guillotine": "guillotine.png",
+      "guillotine 2099": "guillotine2099.png",
+      "guillotine (deathless)": "guillotine_deathless.webp",
+      "gwenom": "gwenom.webp",
+      "gwenpool": "gwenpool.png",
+      "havok": "havok.png",
+      "hawkeye": "hawkeye.png",
+      "heimdall": "heimdall.png",
+      "hela": "hela.png",
+      "hercules": "hercules.png",
+      "high evolutionary": "High_Evolutionary.webp",
+      "hit-monkey": "hitmonkey.png",
+      "hobgoblin": "hobgoblin_philurich.webp",
+      "hood": "hood.png",
+      "howard the duck": "howardtheduck.png",
+      "hulk": "hulk.png",
+      "hulk (immortal)": "hulkimmortal.png",
+      "hulk (ragnarok)": "hulkragnarok.png",
+      "hulkbuster": "hulkbuster.png",
+      "hulkling": "Hulkling.png",
+      "human torch": "humantorch.png",
+      "human torch (victorious)": "Human_Torch_(Victorious)_portrait.webp",
+      "hyperion": "hyperion.png",
+      "iceman": "iceman.png",
+      "ikaris": "ikaris.png",
+      "imperiosa": "Imperiosa_portrait.webp",
+      "infamous iron man": "Iron Man (Infamous).png",
+      "invisible woman": "invisiblewoman.png",
+      "invisible woman (victorious)": "Invisible_Woman_(Victorious)_portrait.webp",
+      "iron fist": "ironfist.png",
+      "iron fist (white)": "ironfistwhite.png",
+      "iron man": "ironman.webp",
+      "iron man (infinity war)": "imiw.png",
+      "iron patriot": "ironpatriot.png",
+      "ironheart": "Ironheart.webp",
+      "isophyne": "isophyne_latest.webp",
+      "jabari panther": "jabaripanther.png",
+      "jack o'lantern": "jack_o_lantern.webp",
+      "jean grey": "jean_grey.webp",
+      "jessica jones": "Jessica_Jones.png",
+      "joe fixit": "joefixit.png",
+      "jubilee": "jubilee.png",
+      "juggernaut": "juggernaut.png",
+      "kang": "kang.png",
+      "karnak": "karnak.png",
+      "karolina dean": "karolinadean.png",
+      "kate bishop": "kate_bishop.png",
+      "killmonger": "killmonger.png",
+      "kindred": "kindred.png",
+      "king groot": "kinggroot.png",
+      "king groot (deathless)": "kinggrootdeathless.webp",
+      "kingpin": "kingpin.png",
+      "kitty pryde": "kittypryde.png",
+      "knull": "knull.png",
+      "korg": "korg.png",
+      "kraven": "kraven.png",
+      "kushala": "kushala.webp",
+      "lady deathstrike": "ladydeathstrike.png",
+      "ledger": "ledger.webp",
+      "lizard": "lizard.png",
+      "loki": "loki.png",
+      "longshot": "longshot.png",
+      "luke cage": "lukecage.png",
+      "lumatrix": "lumatrix.webp",
+      "madelyne pryor": "Madelyne_Pryor_portrait.webp",
+      "maestro": "maestro.webp",
+      "magik": "magik.webp",
+      "magneto": "magneto.png",
+      "magneto (marvel now)": "magnetomarvelnow.png",
+      "mangog": "mangog.png",
+      "man-thing": "manthing.png",
+      "mantis": "mantis.png",
+      "masacre": "masacre.png",
+      "m'baku": "mbaku_portrait.webp",
+      "medusa": "medusa.png",
+      "mephisto": "mephisto.png",
+      "mister fantastic": "misterfantastic.png",
+      "mister fantastic (victorious)": "Mister_Fantastic_(Victorious)_portrait.webp",
+      "mister knight": "misterknight.png",
+      "mister negative": "misternegative.png",
+      "mister sinister": "mistersinister.png",
+      "misty knight": "mistyknight.png",
+      "modok": "modok.png",
+      "mojo": "mojo.png",
+      "mole man": "moleman.png",
+      "moon dragon": "moondragon.png",
+      "moon knight": "moonknight.png",
+      "morbius": "morbius.webp",
+      "mordo": "mordo.png",
+      "morningstar": "morningstar.png",
+      "ms. marvel": "msmarvel.png",
+      "ms. marvel (kamala khan)": "mskamalakhan.png",
+      "mysterio": "mysterio.png",
+      "namor": "namor.png",
+      "nebula": "nebula.png",
+      "negasonic teenage warhead": "ntw.webp",
+      "nick fury": "nickfury.png",
+      "nico minoru": "nicominoru.png",
+      "nightcrawler": "nightcrawler.png",
+      "night thrasher": "nightthrasher.png",
+      "nimrod": "nimrod.png",
+      "northstar": "northstar.png",
+      "nova": "nova.png",
+      "odin": "odin.png",
+      "okoye": "okoye_og.png",
+      "old man logan": "oldmanlogan.png",
+      "omega red": "omegared.png",
+      "omega sentinel": "omegasentinel.png",
+      "onslaught": "onslaught.webp",
+      "patriot": "patriot.webp",
+      "peni parker": "peniparker.png",
+      "phoenix": "phoenix.webp",
+      "phoenix (dark)": "phoenix_dark.webp",
+      "photon": "photon.png",
+      "phyla-vell": "phylavell.webp",
+      "pixie": "Pixie_portrait.webp",
+      "platinumpool": "platinumpool.png",
+      "professor x": "professorx.png",
+      "prowler": "prowler.webp",
+      "proxima midnight": "proximamidnight.png",
+      "psychoman": "psychoman.png",
+      "psylocke": "psylocke.png",
+      "punisher": "Punisher_portrait.webp",
+      "punisher 2099": "punisher2099.png",
+      "purgatory": "purgatory.png",
+      "quake": "quake.png",
+      "quicksilver": "quicksilver.png",
+      "red goblin": "redgoblin.png",
+      "red guardian": "redguardian.png",
+      "red hulk": "redhulk.png",
+      "red skull": "redskull.png",
+      "rhino": "rhino.png",
+      "rintrah": "Rintrah.png",
+      "rocket raccoon": "rocketracoon.png",
+      "rogue": "rogue.png",
+      "ronan": "ronan.png",
+      "ronin": "ronin.png",
+      "ruby thursday": "Ruby_Thursday_portrait.webp",
+      "sabretooth": "sabretooth.png",
+      "sandman": "sandman.webp",
+      "sasquatch": "sasquatch.png",
+      "sauron": "Sauron.png",
+      "scarlet witch": "scarletwitch.png",
+      "scarlet witch (marvel now)": "scarletwitchmarvel.png",
+      "scorpion": "Scorpion.png",
+      "scream": "scream.webp",
+      "sentinel": "sentinel.png",
+      "sentry": "sentry.png",
+      "sersi": "Sersi.png",
+      "shang-chi": "shangchi.png",
+      "shathra": "shathra.png",
+      "shatterstar": "shatterstar.webp",
+      "she-hulk": "shehulk.webp",
+      "shocker": "shocker.webp",
+      "shuri": "Shuri.png",
+      "silk": "silk.png",
+      "silver centurion": "silvercenturion.png",
+      "silver sable": "silver_sable.webp",
+      "silver samurai": "silversamurai.png",
+      "silver surfer": "siversurfer.png",
+      "solvarch": "solvarch.png",
+      "sorcerer supreme": "sorcerersupreme.png",
+      "spider-gwen": "spidergwen.png",
+      "spider-ham": "spiderham.png",
+      "spider-man": "spiderman.png",
+      "spider-man (miles morales)": "spidermanmilesmorales.png",
+      "spider-man (pavitr prabhakar)": "spiderman_pavitr.png",
+      "spider-man (stark enhanced)": "spidermanstarkenhanced.png",
+      "spider-man (stealth suit)": "spidermanstealthsuit.png",
+      "spider-man (supreme)": "Spider-Man_(Supreme).png",
+      "spider-man (symbiote)": "spidermansymboite.png",
+      "spider-man 2099": "spiderman2099.png",
+      "spider-man noir": "spidermannoir.webp",
+      "spider-punk": "spider-punk.webp",
+      "spider-slayer": "Spider-Slayer_jjj_portrait.webp",
+      "spider-woman": "spider-women.webp",
+      "spiral": "spiral.png",
+      "spot": "Spot.png",
+      "squirrel girl": "squirrelgirl.png",
+      "star-lord": "starlord.png",
+      "star-lord (kitty pryde)": "Star-Lord_(Kitty_Pryde)_portrait.webp",
+      "star-lord (stellar-forged)": "Star-Lord_(Stellar-Forged)_portrait.webp",
+      "stellar green goblin": "stellargreengoblin.webp",
+      "storm": "storm.png",
+      "storm (pyramid x)": "stormpyramidx.png",
+      "stryfe": "stryfe.png",
+      "summoned symbioid": "Summoned_Symbioid.png",
+      "sunspot": "sunspot.png",
+      "superior iron man": "superiorironman.png",
+      "super-skrull": "superskrull.png",
+      "symbiote supreme": "symbiotesupreme.png",
+      "taskmaster": "taskmaster.png",
+      "terrax": "terrax.png",
+      "thanos": "thanos.png",
+      "the destroyer": "the_destroyer.webp",
+      "the maker": "The_Maker.webp",
+      "the overseer": "theoverseer.png",
+      "the serpent": "the_serpent.webp",
+      "thing": "thing.png",
+      "thing (victorious)": "Thing_(Victorious)_portrait.webp",
+      "thor": "thor.png",
+      "thor (jane foster)": "thorjanefoster.png",
+      "thor (ragnarok)": "Thor_(Ragnarok)_portrait.webp",
+      "tigra": "tigra.png",
+      "titania": "Titania.png",
+      "toad": "Toad.png",
+      "ultron": "ultron.png",
+      "ultron (classic)": "ultronclassic.png",
+      "unstoppable colossus": "unstoppablecolossus.png",
+      "valkyrie": "Valkyrie.png",
+      "venom": "venom.png",
+      "venompool": "venompool.png",
+      "venom the duck": "venomtheduck.png",
+      "vision": "vision.png",
+      "vision (age of ultron)": "visionageofultron.png",
+      "vision (deathless)": "vision_deathless.webp",
+      "vision aarkus": "visionaarkus.png",
+      "viv vision": "Viv_Vision.png",
+      "void": "void.png",
+      "vox": "vox.png",
+      "vulture": "vulture.png",
+      "war machine": "warmachine.png",
+      "warlock": "warlock.png",
+      "wasp": "wasp.png",
+      "wave": "Wave_portrait.webp",
+      "werewolf by night": "werewolfbynight.webp",
+      "white tiger": "whitetiger.webp",
+      "wiccan": "Wiccan.png",
+      "winter soldier": "wintersoldier.png",
+      "wolverine": "wolverine.png",
+      "wolverine (weapon x)": "wolverineweaponx.png",
+      "wong": "Wong.png",
+      "x-23": "x23.png",
+      "yelena belova": "Yelena_Belova.webp",
+      "yellowjacket": "yellowjacket.png",
+      "yondu": "yondu.png"
+    };
+
     const CHAMPIONS = [
       ["Abomination", "Science"],
       ["Abomination (Immortal)", "Science"],
+      ["Absorbing Man", "Mystic"],
+      ["Adam Warlock", "Cosmic"],
       ["Aegon", "Skill"],
       ["Agatha Harkness", "Mystic"],
       ["Agent Venom", "Skill"],
@@ -810,6 +1178,7 @@
       ["Annihilus", "Cosmic"],
       ["Ant-Man", "Science"],
       ["Ant-Man (Future)", "Tech"],
+      ["Anti-Venom", "Science"],
       ["Apocalypse", "Mutant"],
       ["Arcade", "Tech"],
       ["Archangel", "Mutant"],
@@ -824,11 +1193,13 @@
       ["Black Cat", "Skill"],
       ["Black Panther", "Skill"],
       ["Black Panther (Civil War)", "Skill"],
+      ["Black Tarantula", "Skill"],
       ["Black Widow", "Skill"],
       ["Black Widow (Claire Voyant)", "Mystic"],
       ["Black Widow (Deadly Origin)", "Skill"],
       ["Blade", "Skill"],
-      ["Blastaar", "Cosmic"],
+      ["Blade (Stellar-Forged)", "Skill"],
+      ["Blue Marvel", "Cosmic"],
       ["Bullseye", "Skill"],
       ["Cable", "Mutant"],
       ["Captain America", "Science"],
@@ -838,34 +1209,43 @@
       ["Captain Britain", "Mystic"],
       ["Captain Marvel", "Cosmic"],
       ["Captain Marvel (Classic)", "Cosmic"],
+      ["Carina", "Cosmic"],
       ["Carnage", "Cosmic"],
       ["Cassandra Nova", "Mutant"],
       ["Cassie Lang", "Science"],
+      ["Champion", "Cosmic"],
       ["Chee'ilth", "Skill"],
       ["Civil Warrior", "Tech"],
       ["Colossus", "Mutant"],
+      ["Colossus (AoA)", "Mutant"],
+      ["Corvus Glaive", "Cosmic"],
+      ["Cosmic Ghost Rider", "Cosmic"],
       ["Count Nefaria", "Science"],
       ["Crossbones", "Skill"],
       ["Cull Obsidian", "Cosmic"],
       ["Cyclops (Blue Team)", "Mutant"],
       ["Cyclops (New Xavier School)", "Mutant"],
+      ["Dani Moonstar", "Mutant"],
+      ["Daredevil", "Skill"],
       ["Daredevil (Hell's Kitchen)", "Skill"],
       ["Darkhawk", "Tech"],
-      ["Dark Phoenix", "Cosmic"],
       ["Dazzler", "Mutant"],
       ["Deadpool", "Mutant"],
       ["Deadpool (X-Force)", "Mutant"],
-      ["Deadpoolpool", "Mutant"],
-      ["Deathless Guillotine", "Mystic"],
-      ["Deathless King Groot", "Cosmic"],
       ["Deathless She-Hulk", "Science"],
-      ["Deathless Vision", "Tech"],
+      ["Deathless Thanos", "Cosmic"],
+      ["Diablo", "Mystic"],
+      ["Doctor Bong", "Tech"],
       ["Doctor Doom", "Mystic"],
+      ["Doctor Doom (Doomsday)", "Mystic"],
+      ["Doctor Doom (Stellar)", "Mystic"],
       ["Doctor Octopus", "Tech"],
       ["Doctor Strange", "Mystic"],
       ["Doctor Voodoo", "Mystic"],
       ["Domino", "Mutant"],
       ["Dormammu", "Mystic"],
+      ["Dracula", "Mystic"],
+      ["Dragon Man", "Mystic"],
       ["Drax", "Cosmic"],
       ["Dust", "Mutant"],
       ["Ebony Maw", "Mystic"],
@@ -876,12 +1256,10 @@
       ["Enchantress", "Mystic"],
       ["Falcon", "Skill"],
       ["Falcon (Joaquin Torres)", "Tech"],
-      ["Fantman", "Tech"],
       ["Franken-Castle", "Skill"],
       ["Galan", "Cosmic"],
       ["Gambit", "Mutant"],
       ["Gamora", "Cosmic"],
-      ["Gargoyle", "Mystic"],
       ["Gentle", "Mutant"],
       ["Ghost", "Tech"],
       ["Ghost Rider", "Mystic"],
@@ -894,6 +1272,8 @@
       ["Guardian", "Tech"],
       ["Guillotine", "Mystic"],
       ["Guillotine 2099", "Tech"],
+      ["Guillotine (Deathless)", "Mystic"],
+      ["Gwenom", "Cosmic"],
       ["Gwenpool", "Skill"],
       ["Havok", "Mutant"],
       ["Hawkeye", "Skill"],
@@ -906,24 +1286,26 @@
       ["Hood", "Mystic"],
       ["Howard the Duck", "Tech"],
       ["Hulk", "Science"],
-      ["Hulk (Classic)", "Science"],
       ["Hulk (Immortal)", "Science"],
       ["Hulk (Ragnarok)", "Science"],
       ["Hulkbuster", "Tech"],
       ["Hulkling", "Cosmic"],
       ["Human Torch", "Science"],
+      ["Human Torch (Victorious)", "Science"],
       ["Hyperion", "Cosmic"],
       ["Iceman", "Mutant"],
       ["Ikaris", "Cosmic"],
       ["Imperiosa", "Cosmic"],
       ["Infamous Iron Man", "Tech"],
       ["Invisible Woman", "Science"],
-      ["Iron Doom", "Mystic"],
+      ["Invisible Woman (Victorious)", "Science"],
       ["Iron Fist", "Mystic"],
-      ["Iron Heart", "Tech"],
+      ["Iron Fist (White)", "Mystic"],
       ["Iron Man", "Tech"],
       ["Iron Man (Infinity War)", "Tech"],
       ["Iron Patriot", "Tech"],
+      ["Ironheart", "Tech"],
+      ["Isophyne", "Mystic"],
       ["Jabari Panther", "Skill"],
       ["Jack O'Lantern", "Tech"],
       ["Jean Grey", "Mutant"],
@@ -932,19 +1314,18 @@
       ["Jubilee", "Mutant"],
       ["Juggernaut", "Mystic"],
       ["Kang", "Tech"],
-      ["Karma", "Mystic"],
       ["Karnak", "Skill"],
       ["Karolina Dean", "Cosmic"],
       ["Kate Bishop", "Skill"],
-      ["Kazar", "Science"],
       ["Killmonger", "Skill"],
       ["Kindred", "Mystic"],
       ["King Groot", "Cosmic"],
+      ["King Groot (Deathless)", "Cosmic"],
       ["Kingpin", "Skill"],
       ["Kitty Pryde", "Mutant"],
+      ["Knull", "Cosmic"],
       ["Korg", "Skill"],
       ["Kraven", "Skill"],
-      ["Knull", "Cosmic"],
       ["Kushala", "Mystic"],
       ["Lady Deathstrike", "Tech"],
       ["Ledger", "Tech"],
@@ -955,9 +1336,9 @@
       ["Lumatrix", "Skill"],
       ["Madelyne Pryor", "Mutant"],
       ["Maestro", "Cosmic"],
-      ["Magneto", "Mutant"],
-      ["Magneto (House of X)", "Mutant"],
       ["Magik", "Mystic"],
+      ["Magneto", "Mutant"],
+      ["Magneto (Marvel Now)", "Mutant"],
       ["Mangog", "Mystic"],
       ["Man-Thing", "Mystic"],
       ["Mantis", "Science"],
@@ -966,9 +1347,12 @@
       ["Medusa", "Cosmic"],
       ["Mephisto", "Mystic"],
       ["Mister Fantastic", "Science"],
+      ["Mister Fantastic (Victorious)", "Science"],
+      ["Mister Knight", "Skill"],
       ["Mister Negative", "Science"],
       ["Mister Sinister", "Mutant"],
-      ["Modok", "Science"],
+      ["Misty Knight", "Skill"],
+      ["MODOK", "Science"],
       ["Mojo", "Mystic"],
       ["Mole Man", "Skill"],
       ["Moon Dragon", "Cosmic"],
@@ -995,10 +1379,10 @@
       ["Omega Red", "Mutant"],
       ["Omega Sentinel", "Tech"],
       ["Onslaught", "Mutant"],
-      ["Overseer", "Science"],
       ["Patriot", "Skill"],
       ["Peni Parker", "Tech"],
       ["Phoenix", "Cosmic"],
+      ["Phoenix (Dark)", "Cosmic"],
       ["Photon", "Science"],
       ["Phyla-Vell", "Cosmic"],
       ["Pixie", "Mystic"],
@@ -1029,12 +1413,11 @@
       ["Sasquatch", "Mystic"],
       ["Sauron", "Mutant"],
       ["Scarlet Witch", "Mystic"],
-      ["Scarlet Witch (Classic)", "Mystic"],
+      ["Scarlet Witch (Marvel Now)", "Mystic"],
       ["Scorpion", "Science"],
       ["Scream", "Cosmic"],
       ["Sentinel", "Tech"],
       ["Sentry", "Science"],
-      ["Serpent", "Cosmic"],
       ["Sersi", "Cosmic"],
       ["Shang-Chi", "Skill"],
       ["Shathra", "Mystic"],
@@ -1052,7 +1435,6 @@
       ["Spider-Gwen", "Science"],
       ["Spider-Ham", "Science"],
       ["Spider-Man", "Science"],
-      ["Spider-Man (Classic)", "Science"],
       ["Spider-Man (Miles Morales)", "Science"],
       ["Spider-Man (Pavitr Prabhakar)", "Science"],
       ["Spider-Man (Stark Enhanced)", "Tech"],
@@ -1068,6 +1450,8 @@
       ["Spot", "Science"],
       ["Squirrel Girl", "Skill"],
       ["Star-Lord", "Tech"],
+      ["Star-Lord (Kitty Pryde)", "Tech"],
+      ["Star-Lord (Stellar-Forged)", "Tech"],
       ["Stellar Green Goblin", "Tech"],
       ["Storm", "Mutant"],
       ["Storm (Pyramid X)", "Mutant"],
@@ -1082,13 +1466,14 @@
       ["Thanos", "Cosmic"],
       ["The Destroyer", "Cosmic"],
       ["The Maker", "Science"],
+      ["The Overseer", "Science"],
       ["The Serpent", "Cosmic"],
       ["Thing", "Science"],
+      ["Thing (Victorious)", "Science"],
       ["Thor", "Cosmic"],
       ["Thor (Jane Foster)", "Mystic"],
       ["Thor (Ragnarok)", "Cosmic"],
       ["Tigra", "Mystic"],
-      ["Tinkerer", "Tech"],
       ["Titania", "Science"],
       ["Toad", "Mutant"],
       ["Ultron", "Tech"],
@@ -1106,9 +1491,11 @@
       ["Void", "Science"],
       ["Vox", "Cosmic"],
       ["Vulture", "Tech"],
-      ["Warlock", "Tech"],
       ["War Machine", "Tech"],
+      ["Warlock", "Tech"],
       ["Wasp", "Science"],
+      ["Wave", "Science"],
+      ["Werewolf by Night", "Mystic"],
       ["White Tiger", "Skill"],
       ["Wiccan", "Mystic"],
       ["Winter Soldier", "Skill"],
@@ -1120,42 +1507,6 @@
       ["Yellowjacket", "Science"],
       ["Yondu", "Tech"]
     ];
-
-    const ICON_OVERRIDES = {
-      "abomination (immortal)": ["hulkimmortal", "abomination_immortal"],
-      "black widow (claire voyant)": ["clairevoyant", "black_widow_claire_voyant"],
-      "black widow (deadly origin)": ["blackwidowdeadlyorigin", "black_widow_deadly_origin"],
-      "captain america (infinity war)": ["captainamericaiw", "captain_america_infinity_war"],
-      "captain america (sam wilson)": ["captainamericasamwilson", "captain_america_sam_wilson"],
-      "captain america (wwii)": ["captainamericawwii", "captain_america_wwii"],
-      "captain marvel (classic)": ["captainmarvelclassic", "captain_marvel_classic"],
-      "cyclops (blue team)": ["cyclops90s", "cyclops_blue_team"],
-      "cyclops (new xavier school)": ["cyclops", "cyclops_new_xavier_school"],
-      "daredevil (hell's kitchen)": ["daredevilhk", "daredevil_hells_kitchen"],
-      "deadpool (x-force)": ["deadpoolxforce", "deadpool_x_force"],
-      "ghost rider (robbie reyes)": ["ghostriderrobbiereyes", "ghost_rider_robbie_reyes"],
-      "hulk (classic)": ["hulk", "hulk_classic"],
-      "hulk (immortal)": ["hulkimmortal", "hulk_immortal"],
-      "hulk (ragnarok)": ["hulkragnarok", "hulk_ragnarok"],
-      "iron man (infinity war)": ["ironmaniw", "iron_man_infinity_war"],
-      "magneto (house of x)": ["magnetohox", "magneto_house_of_x"],
-      "ms. marvel (kamala khan)": ["msmarvelkamala", "ms_marvel_kamala_khan"],
-      "scarlet witch (classic)": ["scarletwitch", "scarlet_witch_classic"],
-      "spider-man (classic)": ["spiderman", "spider_man_classic"],
-      "spider-man (miles morales)": ["spidermanmiles", "spider_man_miles_morales"],
-      "spider-man (pavitr prabhakar)": ["spidermanpavitr", "spider_man_pavitr_prabhakar"],
-      "spider-man (stark enhanced)": ["spidermanstark", "spider_man_stark_enhanced"],
-      "spider-man (stealth suit)": ["spidermanstealth", "spider_man_stealth_suit"],
-      "spider-man (supreme)": ["spidermansupreme", "spider_man_supreme"],
-      "spider-man (symbiote)": ["spidermansymbiote", "spider_man_symbiote"],
-      "storm (pyramid x)": ["stormpx", "storm_pyramid_x"],
-      "thor (jane foster)": ["thorjanefoster", "thor_jane_foster"],
-      "thor (ragnarok)": ["thorragnarok", "thor_ragnarok"],
-      "ultron (classic)": ["ultron", "ultron_classic"],
-      "vision (age of ultron)": ["visionaou", "vision_age_of_ultron"],
-      "vision (deathless)": ["deathlessvision", "vision_deathless"],
-      "wolverine (weapon x)": ["wolverineweaponx", "wolverine_weapon_x"]
-    };
 
     const CHAMP_CLASS_MAP = new Map(
       CHAMPIONS.map(([name, cls]) => [name.trim().toLowerCase(), cls])
@@ -1259,46 +1610,18 @@
         .replace(/'/g, "&#39;");
     }
 
-    function getChampionIconCandidates(champName) {
-      const raw = String(champName || "").trim();
-      if (!raw) return [];
-
-      const key = raw.toLowerCase();
-      const customBases = ICON_OVERRIDES[key] || [];
-      const underscores = raw.replace(/\s+/g, "_");
-      const lowerUnderscores = underscores.toLowerCase();
-      const lowerCompact = raw.toLowerCase().replace(/[^a-z0-9]/g, "");
-
-      const bases = Array.from(
-        new Set([
-          ...customBases,
-          underscores,
-          lowerCompact,
-          lowerUnderscores
-        ])
-      ).filter(Boolean).slice(0, 4);
-
-      const exts = [".png", ".webp"];
-      const urls = [];
-      for (const base of bases) {
-        for (const ext of exts) {
-          urls.push(`icon/${encodeURIComponent(base + ext)}`);
-        }
+    function getChampionIconUrl(champName) {
+      const key = norm(champName);
+      if (!key) return "";
+      const mapped = ICON_FILE_MAP[key];
+      if (mapped) {
+        return "icon/" + encodeURIComponent(mapped);
       }
-      return Array.from(new Set(urls));
+      return "icon/" + encodeURIComponent(key.replace(/[^a-z0-9]/g, "") + ".png");
     }
 
     window.handleChampionImgError = function (imgEl) {
       if (!imgEl) return;
-      try {
-        const rawList = imgEl.getAttribute("data-fallbacks") || "[]";
-        const nextList = JSON.parse(decodeURIComponent(rawList));
-        if (Array.isArray(nextList) && nextList.length > 0) {
-          imgEl.setAttribute("data-fallbacks", encodeURIComponent(JSON.stringify(nextList.slice(1))));
-          imgEl.src = nextList[0];
-          return;
-        }
-      } catch (_) {}
       imgEl.style.display = "none";
       const fallbackBadge = imgEl.nextElementSibling;
       if (fallbackBadge && fallbackBadge.classList.contains("face-icon")) {
@@ -1309,13 +1632,11 @@
     function renderPortraitImg(champName, cls = "") {
       const safeName = esc(champName);
       const clsAttr = cls ? ` cls-${esc(cls)}` : "";
-      const candidates = getChampionIconCandidates(champName);
-      const firstSrc = candidates[0] || "";
-      const encodedFallbacks = encodeURIComponent(JSON.stringify(candidates.slice(1)));
+      const src = getChampionIconUrl(champName);
 
       return (
-        `<img src="${firstSrc}" alt="${safeName}" title="${safeName}" class="champ-face-img${clsAttr}" ` +
-        `data-fallbacks="${encodedFallbacks}" decoding="async" loading="lazy" onerror="window.handleChampionImgError(this)" />` +
+        `<img src="${src}" alt="${safeName}" title="${safeName}" class="champ-face-img${clsAttr}" ` +
+        `decoding="async" loading="lazy" onerror="window.handleChampionImgError(this)" />` +
         `<span class="face-icon${clsAttr}" title="${safeName}" style="display:none;"></span>`
       );
     }
