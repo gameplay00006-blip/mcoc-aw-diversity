@@ -439,7 +439,7 @@
 
     body.final-mode .wrap {
       padding: 8px 10px;
-      max-width: 1240px;
+      max-width: 1480px;
     }
 
     body.final-mode .top-bar,
@@ -476,21 +476,29 @@
     }
 
     body.final-mode .member-rows {
-      gap: 5px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    @media (max-width: 820px) {
+      body.final-mode .member-rows {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
 
     body.final-mode .member-row {
       display: grid;
-      grid-template-columns: 118px minmax(0, 1fr);
+      grid-template-columns: 108px minmax(0, 1fr);
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       padding: 4px 6px;
       border-radius: 8px;
     }
 
     body.final-mode .member-header {
       margin-bottom: 0;
-      gap: 5px;
+      gap: 4px;
     }
 
     body.final-mode .member-num {
@@ -505,20 +513,20 @@
     }
 
     body.final-mode .slots-5 {
-      gap: 5px;
+      gap: 4px;
     }
 
     body.final-mode .champ-tile {
-      min-height: 60px;
-      padding: 4px 3px;
+      min-height: 62px;
+      padding: 4px 2px;
       border-radius: 7px;
       gap: 2px;
     }
 
     body.final-mode .champ-face-img,
     body.final-mode .face-icon {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
     }
 
     body.final-mode .champ-label {
