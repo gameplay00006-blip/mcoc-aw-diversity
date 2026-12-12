@@ -597,7 +597,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 520px;
+      max-width: 560px;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -628,14 +628,14 @@
 
     .icon-picker-grid {
       margin-top: 8px;
-      max-height: 290px;
+      max-height: 310px;
       overflow-y: auto;
       background: #070c17;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
       gap: 7px;
     }
 
@@ -643,17 +643,20 @@
       background: #0e1628;
       border: 1.5px solid #1e2d4a;
       border-radius: 9px;
-      padding: 5px;
-      aspect-ratio: 1 / 1;
+      padding: 6px 4px;
+      min-height: 74px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 4px;
+      text-align: center;
       transition: transform 0.1s ease, border-color 0.12s ease, background-color 0.12s ease;
     }
 
     .icon-pick-btn:hover,
     .icon-pick-btn:focus-visible {
-      transform: scale(1.05);
+      transform: translateY(-1px);
       border-color: var(--amber);
       background: #172440;
       outline: none;
@@ -661,8 +664,18 @@
 
     .icon-pick-btn .champ-face-img,
     .icon-pick-btn .face-icon {
-      width: 42px;
-      height: 42px;
+      width: 38px;
+      height: 38px;
+    }
+
+    .icon-pick-name {
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.15;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .modal-actions {
@@ -1208,45 +1221,28 @@
         .replace(/'/g, "&#39;");
     }
 
+    // Keep candidates focused on the most common filename shapes so page loads stay fast
     function getChampionIconCandidates(champName) {
       const raw = String(champName || "").trim();
       if (!raw) return [];
 
       const underscores = raw.replace(/\s+/g, "_");
-      const titleUnderscores = raw
-        .split(/\s+/)
-        .map((w) =>
-          /^[a-z]/.test(w) && !["the", "of", "and"].includes(w.toLowerCase())
-            ? w.charAt(0).toUpperCase() + w.slice(1)
-            : w
-        )
-        .join("_");
       const lowerUnderscores = underscores.toLowerCase();
       const lowerCompact = raw.toLowerCase().replace(/[^a-z0-9]/g, "");
-      const noPunctUnderscores = underscores.replace(/[^a-zA-Z0-9_() -]/g, "");
       const strippedParens = underscores.replace(/[()]/g, "");
-      const hyphensToUnderscores = underscores.replace(/-/g, "_");
-      const lowerHyphensToUnderscores = lowerUnderscores.replace(/-/g, "_");
 
       const bases = Array.from(
         new Set([
-          raw,
           underscores,
-          titleUnderscores,
-          lowerUnderscores,
           lowerCompact,
-          noPunctUnderscores,
+          lowerUnderscores,
           strippedParens,
-          hyphensToUnderscores,
-          lowerHyphensToUnderscores,
           `${underscores}_portrait`,
-          `${titleUnderscores}_portrait`,
-          `${lowerUnderscores}_portrait`,
-          `${strippedParens}_portrait`
+          `${lowerUnderscores}_portrait`
         ])
-      ).filter(Boolean);
+      ).filter(Boolean).slice(0, 4);
 
-      const exts = [".png", ".webp", ".jpg"];
+      const exts = [".png", ".webp"];
       const urls = [];
       for (const base of bases) {
         for (const ext of exts) {
@@ -1283,7 +1279,7 @@
 
       return (
         `<img src="${firstSrc}" alt="${safeName}" title="${safeName}" class="champ-face-img${clsAttr}" ` +
-        `data-fallbacks="${encodedFallbacks}" loading="lazy" onerror="window.handleChampionImgError(this)" />` +
+        `data-fallbacks="${encodedFallbacks}" decoding="async" loading="lazy" onerror="window.handleChampionImgError(this)" />` +
         `<span class="face-icon${clsAttr}" title="${safeName}" style="display:none;"></span>`
       );
     }
@@ -1747,7 +1743,9 @@
         btn.className = "icon-pick-btn cls-" + esc(cls);
         btn.setAttribute("aria-label", name);
         btn.title = name + " (" + cls + ")";
-        btn.innerHTML = renderPortraitImg(name, cls);
+        btn.innerHTML =
+          renderPortraitImg(name, cls) +
+          '<span class="icon-pick-name">' + esc(name) + "</span>";
         btn.addEventListener("click", () => {
           champInput.value = name;
           classSelect.value = cls;
