@@ -597,7 +597,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -628,7 +628,7 @@
 
     .suggest-list {
       margin-top: 6px;
-      max-height: 185px;
+      max-height: 240px;
       overflow-y: auto;
       background: #070c17;
       border: 1px solid var(--border);
@@ -640,17 +640,37 @@
       border: none;
       border-bottom: 1px solid #131d32;
       background: transparent;
-      padding: 8px 10px;
+      padding: 7px 10px;
       text-align: left;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       font-size: 13px;
     }
 
     .suggest-item:last-child { border-bottom: none; }
     .suggest-item:hover, .suggest-item:active { background: #141e33; }
+
+    .suggest-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .suggest-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 700;
+    }
+
+    .suggest-item .champ-face-img,
+    .suggest-item .face-icon {
+      width: 32px;
+      height: 32px;
+    }
 
     .suggest-cls {
       font-size: 11px;
@@ -1182,21 +1202,27 @@
       }
     };
 
-    function renderChampionTileContent(champName) {
+    function renderPortraitImg(champName, cls = "") {
       const safeName = esc(champName);
+      const clsAttr = cls ? ` cls-${esc(cls)}` : "";
       const candidates = getChampionIconCandidates(champName);
       const firstSrc = candidates[0] || "";
       const encodedFallbacks = encodeURIComponent(JSON.stringify(candidates.slice(1)));
+
+      return (
+        `<img src="${firstSrc}" alt="${safeName}" title="${safeName}" class="champ-face-img${clsAttr}" ` +
+        `data-fallbacks="${encodedFallbacks}" loading="lazy" onerror="window.handleChampionImgError(this)" />` +
+        `<span class="face-icon${clsAttr}" title="${safeName}" style="display:none;"></span>`
+      );
+    }
+
+    function renderChampionTileContent(champName, cls = "") {
+      const safeName = esc(champName);
       const labelHtml = state.portraitOnly
         ? ""
         : `<span class="champ-label">${safeName}</span>`;
 
-      return (
-        `<img src="${firstSrc}" alt="${safeName}" title="${safeName}" class="champ-face-img" ` +
-        `data-fallbacks="${encodedFallbacks}" loading="lazy" onerror="window.handleChampionImgError(this)" />` +
-        `<span class="face-icon" title="${safeName}" style="display:none;"></span>` +
-        labelHtml
-      );
+      return renderPortraitImg(champName, cls) + labelHtml;
     }
 
     function getUsedChampionsInBg(bgId, excludeMemberId, excludeSlotIndex) {
@@ -1317,7 +1343,7 @@
           if (!hasChamp) {
             tile.innerHTML = '<span class="empty-dash">-</span>';
           } else {
-            tile.innerHTML = renderChampionTileContent(slot.champ.trim());
+            tile.innerHTML = renderChampionTileContent(slot.champ.trim(), resolvedCls);
 
             if (state.editMode && !state.finalView) {
               const xBtn = document.createElement("button");
@@ -1596,6 +1622,32 @@
     const classSelect = document.getElementById("champClassSelect");
     const suggestBox = document.getElementById("champSuggestions");
 
+    function assignChampionToActiveSlot(champName, champCls) {
+      if (!activeSlot) return false;
+      const cleanChamp = String(champName || "").trim();
+      if (!cleanChamp) return false;
+
+      const usedSet = getUsedChampionsInBg(activeSlot.bgId, activeSlot.memberId, activeSlot.slotIndex);
+      if (usedSet.has(norm(cleanChamp))) {
+        showToast("Already placed in this Battle Group");
+        return false;
+      }
+
+      const resolvedCls = champCls || CHAMP_CLASS_MAP.get(norm(cleanChamp)) || "";
+      const { bgId, memberId, slotIndex } = activeSlot;
+      const target = (state.bgs[bgId] || []).find((x) => x.id === memberId);
+      if (target) {
+        if (!Array.isArray(target.slots)) {
+          target.slots = Array.from({ length: SLOTS_PER_MEMBER }, () => ({ champ: "", cls: "" }));
+        }
+        target.slots[slotIndex] = { champ: cleanChamp, cls: resolvedCls };
+        saveState();
+        render();
+      }
+      closeSlotModal();
+      return true;
+    }
+
     function updateSuggestions() {
       const q = norm(champInput.value);
       const selectedClass = classSelect.value;
@@ -1603,14 +1655,12 @@
         ? getUsedChampionsInBg(activeSlot.bgId, activeSlot.memberId, activeSlot.slotIndex)
         : new Set();
 
-      const filtered = CHAMPIONS.filter(([name, cls]) => {
+      const matched = CHAMPIONS.filter(([name, cls]) => {
         if (usedSet.has(norm(name))) return false;
         const matchesClass = !selectedClass || cls === selectedClass;
         const matchesQuery = !q || norm(name).includes(q);
         return matchesClass && matchesQuery;
       });
-
-      const matched = filtered.slice(0, 15);
 
       if (matched.length === 0) {
         suggestBox.classList.add("hidden");
@@ -1624,12 +1674,15 @@
         btn.type = "button";
         btn.className = "suggest-item";
         btn.innerHTML =
-          "<span>" + esc(name) + "</span>" +
+          '<span class="suggest-left">' +
+            renderPortraitImg(name, cls) +
+            '<span class="suggest-name">' + esc(name) + "</span>" +
+          "</span>" +
           '<span class="suggest-cls cls-' + esc(cls) + '">' + esc(cls) + "</span>";
         btn.addEventListener("click", () => {
           champInput.value = name;
           classSelect.value = cls;
-          suggestBox.classList.add("hidden");
+          assignChampionToActiveSlot(name, cls);
         });
         suggestBox.appendChild(btn);
       });
@@ -1697,23 +1750,7 @@
       if (!activeSlot) return;
       const champ = champInput.value.trim();
       if (!champ) return;
-      const usedSet = getUsedChampionsInBg(activeSlot.bgId, activeSlot.memberId, activeSlot.slotIndex);
-      if (usedSet.has(norm(champ))) {
-        showToast("Already placed in this Battle Group");
-        return;
-      }
-      const cls = classSelect.value || CHAMP_CLASS_MAP.get(norm(champ)) || "";
-      const { bgId, memberId, slotIndex } = activeSlot;
-      const target = (state.bgs[bgId] || []).find((x) => x.id === memberId);
-      if (target) {
-        if (!Array.isArray(target.slots)) {
-          target.slots = Array.from({ length: SLOTS_PER_MEMBER }, () => ({ champ: "", cls: "" }));
-        }
-        target.slots[slotIndex] = { champ, cls };
-        saveState();
-        render();
-      }
-      closeSlotModal();
+      assignChampionToActiveSlot(champ, classSelect.value);
     });
 
     document.getElementById("clearBgBtn").addEventListener("click", () => {
