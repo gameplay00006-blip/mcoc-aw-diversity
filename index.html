@@ -329,11 +329,14 @@
       padding: 5px 4px;
       min-height: 54px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 3px;
       text-align: center;
       position: relative;
       user-select: none;
+      overflow: hidden;
       transition: border-color 0.12s ease, background-color 0.12s ease;
     }
 
@@ -360,6 +363,27 @@
       font-weight: 700;
     }
 
+    .champ-face-img {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 1.5px solid currentColor;
+      background: rgba(5, 8, 17, 0.75);
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .champ-label {
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.15;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .face-icon {
       width: 34px;
       height: 34px;
@@ -370,6 +394,7 @@
       align-items: center;
       justify-content: center;
       position: relative;
+      flex-shrink: 0;
       box-shadow: inset 0 0 0 2px rgba(5, 8, 17, 0.55);
     }
 
@@ -395,6 +420,7 @@
       bottom: 4px;
     }
 
+    body.final-mode .champ-face-img,
     body.final-mode .face-icon {
       width: 18px;
       height: 18px;
@@ -416,6 +442,10 @@
       bottom: 2px;
     }
 
+    body.final-mode .champ-label {
+      display: none;
+    }
+
     .clear-x {
       position: absolute;
       top: 2px;
@@ -430,6 +460,7 @@
       font-weight: 800;
       line-height: 1;
       padding: 0;
+      z-index: 2;
     }
 
     body.final-mode .wrap {
@@ -1081,7 +1112,91 @@
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getChampionIconCandidates(champName) {
+      const raw = String(champName || "").trim();
+      if (!raw) return [];
+
+      const underscores = raw.replace(/\s+/g, "_");
+      const titleUnderscores = raw
+        .split(/\s+/)
+        .map((w) =>
+          /^[a-z]/.test(w) && !["the", "of", "and"].includes(w.toLowerCase())
+            ? w.charAt(0).toUpperCase() + w.slice(1)
+            : w
+        )
+        .join("_");
+      const lowerUnderscores = underscores.toLowerCase();
+      const lowerCompact = raw.toLowerCase().replace(/[^a-z0-9]/g, "");
+      const noPunctUnderscores = underscores.replace(/[^a-zA-Z0-9_() -]/g, "");
+      const strippedParens = underscores.replace(/[()]/g, "");
+      const hyphensToUnderscores = underscores.replace(/-/g, "_");
+      const lowerHyphensToUnderscores = lowerUnderscores.replace(/-/g, "_");
+
+      const bases = Array.from(
+        new Set([
+          raw,
+          underscores,
+          titleUnderscores,
+          lowerUnderscores,
+          lowerCompact,
+          noPunctUnderscores,
+          strippedParens,
+          hyphensToUnderscores,
+          lowerHyphensToUnderscores,
+          `${underscores}_portrait`,
+          `${titleUnderscores}_portrait`,
+          `${lowerUnderscores}_portrait`,
+          `${strippedParens}_portrait`
+        ])
+      ).filter(Boolean);
+
+      const exts = [".png", ".webp", ".jpg"];
+      const urls = [];
+      for (const base of bases) {
+        for (const ext of exts) {
+          urls.push(`icon/${encodeURIComponent(base + ext)}`);
+        }
+      }
+      return Array.from(new Set(urls));
+    }
+
+    window.handleChampionImgError = function (imgEl) {
+      if (!imgEl) return;
+      try {
+        const rawList = imgEl.getAttribute("data-fallbacks") || "[]";
+        const nextList = JSON.parse(decodeURIComponent(rawList));
+        if (Array.isArray(nextList) && nextList.length > 0) {
+          imgEl.setAttribute("data-fallbacks", encodeURIComponent(JSON.stringify(nextList.slice(1))));
+          imgEl.src = nextList[0];
+          return;
+        }
+      } catch (_) {}
+      imgEl.style.display = "none";
+      const fallbackBadge = imgEl.nextElementSibling;
+      if (fallbackBadge && fallbackBadge.classList.contains("face-icon")) {
+        fallbackBadge.style.display = "inline-flex";
+      }
+    };
+
+    function renderChampionTileContent(champName) {
+      const safeName = esc(champName);
+      const candidates = getChampionIconCandidates(champName);
+      const firstSrc = candidates[0] || "";
+      const encodedFallbacks = encodeURIComponent(JSON.stringify(candidates.slice(1)));
+      const labelHtml = state.portraitOnly
+        ? ""
+        : `<span class="champ-label">${safeName}</span>`;
+
+      return (
+        `<img src="${firstSrc}" alt="${safeName}" title="${safeName}" class="champ-face-img" ` +
+        `data-fallbacks="${encodedFallbacks}" loading="lazy" onerror="window.handleChampionImgError(this)" />` +
+        `<span class="face-icon" title="${safeName}" style="display:none;"></span>` +
+        labelHtml
+      );
     }
 
     function getUsedChampionsInBg(bgId, excludeMemberId, excludeSlotIndex) {
@@ -1202,7 +1317,7 @@
           if (!hasChamp) {
             tile.innerHTML = '<span class="empty-dash">-</span>';
           } else {
-            tile.innerHTML = '<span class="face-icon" title="' + esc(slot.champ) + '"></span>';
+            tile.innerHTML = renderChampionTileContent(slot.champ.trim());
 
             if (state.editMode && !state.finalView) {
               const xBtn = document.createElement("button");
