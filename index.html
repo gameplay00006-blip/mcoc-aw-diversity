@@ -597,7 +597,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 460px;
+      max-width: 520px;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -626,58 +626,43 @@
       line-height: 1.35;
     }
 
-    .suggest-list {
-      margin-top: 6px;
-      max-height: 240px;
+    .icon-picker-grid {
+      margin-top: 8px;
+      max-height: 290px;
       overflow-y: auto;
       background: #070c17;
       border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+      gap: 7px;
+    }
+
+    .icon-pick-btn {
+      background: #0e1628;
+      border: 1.5px solid #1e2d4a;
       border-radius: 9px;
-    }
-
-    .suggest-item {
-      width: 100%;
-      border: none;
-      border-bottom: 1px solid #131d32;
-      background: transparent;
-      padding: 7px 10px;
-      text-align: left;
+      padding: 5px;
+      aspect-ratio: 1 / 1;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 13px;
+      justify-content: center;
+      transition: transform 0.1s ease, border-color 0.12s ease, background-color 0.12s ease;
     }
 
-    .suggest-item:last-child { border-bottom: none; }
-    .suggest-item:hover, .suggest-item:active { background: #141e33; }
-
-    .suggest-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
+    .icon-pick-btn:hover,
+    .icon-pick-btn:focus-visible {
+      transform: scale(1.05);
+      border-color: var(--amber);
+      background: #172440;
+      outline: none;
     }
 
-    .suggest-name {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      font-weight: 700;
-    }
-
-    .suggest-item .champ-face-img,
-    .suggest-item .face-icon {
-      width: 32px;
-      height: 32px;
-    }
-
-    .suggest-cls {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 6px;
-      flex-shrink: 0;
+    .icon-pick-btn .champ-face-img,
+    .icon-pick-btn .face-icon {
+      width: 42px;
+      height: 42px;
     }
 
     .modal-actions {
@@ -772,9 +757,9 @@
       <h3 id="slotModalTitle" class="modal-title">Defender Slot</h3>
       <form id="slotForm">
         <div class="field">
-          <label for="champNameInput">Champion (type to search available list)</label>
-          <input id="champNameInput" type="text" required autocomplete="off" placeholder="Type champion name, e.g. Abomination..." />
-          <div id="champSuggestions" class="suggest-list hidden"></div>
+          <label for="champNameInput">Champion Filter (optional — tap any icon below)</label>
+          <input id="champNameInput" type="text" autocomplete="off" placeholder="Filter icons by name, e.g. Abomination..." />
+          <div id="champSuggestions" class="icon-picker-grid hidden"></div>
         </div>
         <div class="field">
           <label for="champClassSelect">Class Filter / Class</label>
@@ -1759,13 +1744,10 @@
       matched.forEach(([name, cls]) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "suggest-item";
-        btn.innerHTML =
-          '<span class="suggest-left">' +
-            renderPortraitImg(name, cls) +
-            '<span class="suggest-name">' + esc(name) + "</span>" +
-          "</span>" +
-          '<span class="suggest-cls cls-' + esc(cls) + '">' + esc(cls) + "</span>";
+        btn.className = "icon-pick-btn cls-" + esc(cls);
+        btn.setAttribute("aria-label", name);
+        btn.title = name + " (" + cls + ")";
+        btn.innerHTML = renderPortraitImg(name, cls);
         btn.addEventListener("click", () => {
           champInput.value = name;
           classSelect.value = cls;
@@ -1798,7 +1780,7 @@
       activeSlot = { bgId, memberId, slotIndex };
       const existingChamp = (slotData && slotData.champ) ? slotData.champ.trim() : "";
       document.getElementById("slotModalTitle").textContent = "Slot " + (slotIndex + 1) + " Defender";
-      champInput.value = existingChamp;
+      champInput.value = "";
       classSelect.value = CHAMP_CLASS_MAP.get(norm(existingChamp)) || (slotData && slotData.cls) || "";
       if (removeSlotBtn) removeSlotBtn.classList.toggle("hidden", !existingChamp);
       document.getElementById("slotModal").classList.remove("hidden");
